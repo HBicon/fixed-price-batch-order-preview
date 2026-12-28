@@ -340,7 +340,6 @@
         model: '',
         grade2c: 'all',
         grade: 'all',
-        storage: 'all',
         lock: 'all'
       },
       sales: {
@@ -379,7 +378,6 @@
     dom.inventoryUnit = document.getElementById('inventory-unit-filter');
     dom.inventoryModel = document.getElementById('inventory-model-filter');
     dom.inventoryGrade2c = document.getElementById('inventory-grade2c-filter');
-    dom.inventoryStorage = document.getElementById('inventory-storage-filter');
     dom.inventoryResetBtn = document.getElementById('inventory-reset-btn');
     dom.inventoryQueryBtn = document.getElementById('inventory-query-btn');
     dom.inventoryExpandBtn = document.getElementById('inventory-expand-btn');
@@ -573,7 +571,6 @@
       if (modelKeyword && !item.model.toLowerCase().includes(modelKeyword)) return false;
       if (filters.grade2c !== 'all' && item.grade2c !== filters.grade2c) return false;
       if (filters.grade !== 'all' && item.grade !== filters.grade) return false;
-      if (filters.storage !== 'all' && item.storage !== filters.storage) return false;
       if (filters.lock === 'no' && item.locked) return false;
       if (filters.lock === 'yes' && !item.locked) return false;
       return true;
@@ -615,7 +612,7 @@
         <tr class="is-empty-row">
           <td colspan="14">
             <strong>没有符合条件的一口价商品</strong><br />
-            请调整机型、检测等级、存储容量或库存状态后重新查询。
+            请调整机型、检测等级、库存锁定或其他筛选条件后重新查询。
           </td>
         </tr>
       `;
@@ -709,7 +706,6 @@
       model: dom.inventoryModel.value.trim(),
       grade2c: dom.inventoryGrade2c.value,
       grade: dom.inventoryGrade.value,
-      storage: dom.inventoryStorage.value,
       lock: dom.inventoryLock.value
     };
     renderInventory();
@@ -722,7 +718,6 @@
     dom.inventoryModel.value = '';
     dom.inventoryGrade2c.value = 'all';
     dom.inventoryGrade.value = 'all';
-    dom.inventoryStorage.value = 'all';
     dom.inventoryLock.value = 'all';
     state.filters.inventory = {
       barcode: '',
@@ -731,7 +726,6 @@
       model: '',
       grade2c: 'all',
       grade: 'all',
-      storage: 'all',
       lock: 'all'
     };
     renderInventory();
@@ -778,7 +772,7 @@
         <tr class="is-empty-row">
           <td colspan="13">
             <strong>没有符合条件的出库单</strong><br />
-            请调整出库单号、出库单位、状态或收款方式后重新查询。
+            请调整出库单号、收货单位、状态或收款方式后重新查询。
           </td>
         </tr>
       `;
@@ -931,7 +925,7 @@
         '客户名称',
         '电话',
         '出库单号',
-        '出库单位',
+        '收货单位',
         '数量',
         '出库单状态',
         '销售价格',
@@ -1086,7 +1080,7 @@
     dialog.querySelector('#batch-go-pay-btn').addEventListener('click', () => {
       const unit = batchUnitSelect.value;
       if (!unit) {
-        batchUnitError.textContent = '请选择出库单位';
+        batchUnitError.textContent = '请选择收货单位';
         batchUnitSelect.setAttribute('aria-invalid', 'true');
         batchUnitSelect.focus();
         return;
@@ -1637,7 +1631,7 @@
   function validateOutboundForm(dialog, requireManualProduct) {
     const values = readOutboundForm(dialog);
     const errors = {};
-    if (!values.unit) errors.unit = '请选择出库单位';
+    if (!values.unit) errors.unit = '请选择收货单位';
     if (!values.customer) errors.customer = '请输入客户名称';
     if (!values.phone) errors.phone = '请输入联系电话';
     else if (!/^1[3-9]\d{9}$/.test(values.phone)) errors.phone = '请输入 11 位有效手机号';

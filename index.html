@@ -283,16 +283,6 @@
                   </select>
                 </label>
                 <label class="filter-field">
-                  <span class="filter-label">存储容量</span>
-                  <select id="inventory-storage-filter">
-                    <option value="all">全部容量</option>
-                    <option value="8G+128G">8G+128G</option>
-                    <option value="8G+256G">8G+256G</option>
-                    <option value="16G+512G">16G+512G</option>
-                    <option value="-">无（-）</option>
-                  </select>
-                </label>
-                <label class="filter-field">
                   <span class="filter-label">库存锁定</span>
                   <select id="inventory-lock-filter">
                     <option value="all">全部状态</option>
@@ -397,9 +387,9 @@
                   />
                 </label>
                 <label class="filter-field">
-                  <span class="filter-label">出库单位</span>
+                  <span class="filter-label">收货单位</span>
                   <select id="sales-unit-filter">
-                    <option value="all">全部出库单位</option>
+                    <option value="all">全部收货单位</option>
                     <option value="有品-龙华大浪纷享城店">有品-龙华大浪纷享城店</option>
                     <option value="深圳TOB销售仓">深圳TOB销售仓</option>
                   </select>
@@ -492,7 +482,7 @@
                       <th>客户名称</th>
                       <th>电话</th>
                       <th>出库单号</th>
-                      <th>出库单位</th>
+                      <th>收货单位</th>
                       <th class="num-cell">数量</th>
                       <th>出库单状态</th>
                       <th class="num-cell">销售价格</th>
@@ -594,9 +584,9 @@
             </div>
           </div>
           <div class="batch-unit-field">
-            <label for="batch-outbound-unit"><span class="required-mark">*</span>出库单位</label>
+            <label for="batch-outbound-unit"><span class="required-mark">*</span>收货单位</label>
             <select id="batch-outbound-unit" required>
-              <option value="">请选择出库单位</option>
+              <option value="">请选择收货单位</option>
               <option value="有品-龙华大浪纷享城店">有品-龙华大浪纷享城店</option>
               <option value="深圳TOB销售仓">深圳TOB销售仓</option>
             </select>
@@ -654,7 +644,7 @@
                 <input id="outbound-number" type="text" readonly />
               </div>
               <div class="form-field">
-                <label for="outbound-unit"><span class="required-mark">*</span>出库单位</label>
+                <label for="outbound-unit"><span class="required-mark">*</span>收货单位</label>
                 <select id="outbound-unit" data-field="unit" required>
                   <option value="">请输入或选择</option>
                   <option value="有品-龙华大浪纷享城店">有品-龙华大浪纷享城店</option>
