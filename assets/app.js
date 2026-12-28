@@ -1033,6 +1033,16 @@
     dialog.querySelector('#batch-summary-count').textContent = String(selectedItems.length);
     dialog.querySelector('#batch-summary-quantity').textContent = `${selectedItems.length} 件`;
     dialog.querySelector('#batch-summary-total').textContent = formatCurrency(total);
+    const batchUnitSelect = dialog.querySelector('#batch-outbound-unit');
+    const batchUnitError = dialog.querySelector('#batch-outbound-unit-error');
+    const defaultUnit = OUTBOUND_UNITS.includes(selectedItems[0].unit) ? selectedItems[0].unit : '';
+    batchUnitSelect.value = defaultUnit;
+    batchUnitError.textContent = '';
+    batchUnitSelect.removeAttribute('aria-invalid');
+    batchUnitSelect.addEventListener('change', () => {
+      batchUnitError.textContent = '';
+      batchUnitSelect.removeAttribute('aria-invalid');
+    });
     const modalTable = dialog.querySelector('.batch-summary-table');
     modalTable.classList.toggle('is-compact-mobile', selectedItems.length >= 2);
     dialog.querySelector('#batch-summary-body').innerHTML = selectedItems
@@ -1055,11 +1065,18 @@
 
     dialog.querySelector('#batch-cancel-btn').addEventListener('click', () => closeModal());
     dialog.querySelector('#batch-go-pay-btn').addEventListener('click', () => {
-      handleBatchGoPay(selectedItems);
+      const unit = batchUnitSelect.value;
+      if (!unit) {
+        batchUnitError.textContent = '请选择出库单位';
+        batchUnitSelect.setAttribute('aria-invalid', 'true');
+        batchUnitSelect.focus();
+        return;
+      }
+      handleBatchGoPay(selectedItems, unit);
     });
   }
 
-  function handleBatchGoPay(items) {
+  function handleBatchGoPay(items, outboundUnit) {
     const invalid = items.find((item) => item.locked);
     if (invalid) {
       state.selectedIds.delete(invalid.id);
@@ -1081,7 +1098,7 @@
         id,
         customer: '零售客户（演示）',
         phone: '13800000000',
-        unit: '有品-龙华大浪纷享城店',
+        unit: outboundUnit,
         quantity: 1,
         status: '待付款',
         price: item.fixedPrice,

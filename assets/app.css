@@ -1207,6 +1207,28 @@ body.admin-body.modal-open {
   font-variant-numeric: tabular-nums;
 }
 
+.batch-unit-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 260px) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+}
+
+.batch-unit-field label {
+  color: #4e5969;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.batch-unit-field select {
+  width: 100%;
+}
+
+.batch-unit-field .field-error {
+  min-height: 16px;
+}
+
 .modal-tip {
   margin: 12px 0 0;
   padding: 9px 12px;
@@ -1698,6 +1720,11 @@ body.admin-body.modal-open {
 
   .batch-summary-table-wrap {
     overflow-x: hidden;
+  }
+
+  .batch-unit-field {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 
   .table-footer {
