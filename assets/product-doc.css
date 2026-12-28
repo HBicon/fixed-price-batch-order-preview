@@ -794,6 +794,60 @@ button {
   line-height: 1.5;
 }
 
+.doc-memory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.doc-memory-item {
+  min-width: 0;
+  padding: 13px 14px 14px;
+  background: #f8fafb;
+  border: 1px solid #dde6ec;
+  border-top: 3px solid #4d8fb3;
+  border-radius: 10px;
+}
+
+.doc-memory-item span {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  color: #2f6f91;
+  background: #eaf4f9;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.doc-memory-item p {
+  margin: 9px 0 0;
+  color: #203548;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.doc-memory-item:nth-child(2) {
+  border-top-color: #d59a43;
+}
+
+.doc-memory-item:nth-child(2) span {
+  color: #835611;
+  background: #fff3dd;
+}
+
+.doc-memory-item:nth-child(3) {
+  border-top-color: #4e9a72;
+}
+
+.doc-memory-item:nth-child(3) span {
+  color: #2d6748;
+  background: #e9f5ee;
+}
+
 .doc-channel-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1552,6 +1606,7 @@ button {
   }
 
   .doc-kpis,
+  .doc-memory,
   .doc-audit-grid,
   .doc-channel-grid {
     grid-template-columns: 1fr;
