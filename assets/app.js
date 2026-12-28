@@ -63,10 +63,47 @@
     }
   };
 
-  const OUTBOUND_UNITS = ['有品-龙华大浪纷享城店', '深圳TOB销售仓'];
+  const OUTBOUND_UNIT_ADDRESSES = {
+    '有品-龙华大浪纷享城店': {
+      province: '广东省',
+      city: '深圳市',
+      district: '龙华区',
+      address: '大浪街道纷享城商业中心 1 层 L101（合成地址）',
+      full: '广东省深圳市龙华区大浪街道纷享城商业中心 1 层 L101（合成地址）'
+    },
+    '深圳TOB销售仓': {
+      province: '广东省',
+      city: '深圳市',
+      district: '龙华区',
+      address: '观湖街道仓储物流园 B2 栋 102（合成地址）',
+      full: '广东省深圳市龙华区观湖街道仓储物流园 B2 栋 102（合成地址）'
+    }
+  };
+  const OUTBOUND_UNITS = Object.keys(OUTBOUND_UNIT_ADDRESSES);
   const SALESPEOPLE = ['销售员 A（演示）', '销售员 B（演示）'];
   const DEFAULT_OUTBOUND_PERSON = '出库员 A（演示）';
   const DEFAULT_ADDRESS = '演示路 88 号 A 座 101（合成地址）';
+
+  function getUnitAddress(unit) {
+    return OUTBOUND_UNIT_ADDRESSES[unit] || null;
+  }
+
+  function getOrderAddress(order) {
+    if (!order) return '';
+    const region = [order.province, order.city, order.district]
+      .filter(Boolean)
+      .join('');
+    const detail = String(order.address || '').trim();
+    return [region, detail].filter(Boolean).join(' ');
+  }
+
+  function renderSalesUnitCell(order) {
+    const address = getOrderAddress(order);
+    return `
+      <span class="sales-unit-name">${escapeHtml(order.unit || '-')}</span>
+      <span class="sales-unit-address">${escapeHtml(address || '未填写具体地址')}</span>
+    `;
+  }
 
   const initialInventory = [
     {
@@ -217,7 +254,7 @@
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
-      address: DEFAULT_ADDRESS
+      address: getUnitAddress('有品-龙华大浪纷享城店').address
     },
     {
       id: 'YPSL2025112600005',
@@ -238,7 +275,7 @@
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
-      address: DEFAULT_ADDRESS
+      address: getUnitAddress('有品-龙华大浪纷享城店').address
     },
     {
       id: 'YPSL2025112000001',
@@ -259,7 +296,7 @@
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
-      address: DEFAULT_ADDRESS
+      address: getUnitAddress('有品-龙华大浪纷享城店').address
     },
     {
       id: 'YPSL2025110700001',
@@ -280,7 +317,7 @@
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
-      address: DEFAULT_ADDRESS
+      address: getUnitAddress('有品-龙华大浪纷享城店').address
     },
     {
       id: 'YPSL2025110100003',
@@ -301,7 +338,7 @@
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
-      address: DEFAULT_ADDRESS
+      address: getUnitAddress('有品-龙华大浪纷享城店').address
     },
     {
       id: 'YPSL2025102500003',
@@ -322,7 +359,7 @@
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
-      address: DEFAULT_ADDRESS
+      address: getUnitAddress('有品-龙华大浪纷享城店').address
     }
   ];
 
@@ -798,7 +835,7 @@
                 ${escapeHtml(order.id)}
                 ${highlighted ? '<span class="status-new-tag">本次</span>' : ''}
               </td>
-              <td class="unit-cell">${escapeHtml(order.unit)}</td>
+              <td class="unit-cell sales-unit-cell">${renderSalesUnitCell(order)}</td>
               <td class="num-cell">${displayQuantity}</td>
               <td><span class="status-badge ${statusClass}">${escapeHtml(order.status)}</span></td>
               <td class="num-cell price-cell">${displayPrice > 0 ? formatCurrency(displayPrice) : '0'}</td>
@@ -933,6 +970,7 @@
         '创建日期',
         '销售人',
         '出库人',
+        '收货地址',
         '收款方式',
         '备注'
       ],
@@ -948,6 +986,7 @@
         order.createdAt,
         order.salesperson,
         order.outboundPerson || '-',
+        getOrderAddress(order) || '-',
         order.paymentMethod || '-',
         order.remark || '-'
       ])
@@ -1048,13 +1087,23 @@
     dialog.querySelector('#batch-summary-total').textContent = formatCurrency(total);
     const batchUnitSelect = dialog.querySelector('#batch-outbound-unit');
     const batchUnitError = dialog.querySelector('#batch-outbound-unit-error');
+    const batchAddressValue = dialog.querySelector('#batch-outbound-address-value');
     const defaultUnit = OUTBOUND_UNITS.includes(selectedItems[0].unit) ? selectedItems[0].unit : '';
     batchUnitSelect.value = defaultUnit;
     batchUnitError.textContent = '';
     batchUnitSelect.removeAttribute('aria-invalid');
+    const syncBatchUnitAddress = () => {
+      const selectedAddress = getUnitAddress(batchUnitSelect.value);
+      batchAddressValue.textContent = selectedAddress
+        ? selectedAddress.full
+        : '请选择收货单位后展示具体地址';
+      batchAddressValue.classList.toggle('is-empty', !selectedAddress);
+    };
+    syncBatchUnitAddress();
     batchUnitSelect.addEventListener('change', () => {
       batchUnitError.textContent = '';
       batchUnitSelect.removeAttribute('aria-invalid');
+      syncBatchUnitAddress();
     });
     const modalTable = dialog.querySelector('.batch-summary-table');
     modalTable.classList.toggle('is-compact-mobile', selectedItems.length >= 2);
@@ -1101,6 +1150,12 @@
 
     const batchId = nextBatchId();
     const createdAt = formatNow();
+    const unitAddress = getUnitAddress(outboundUnit) || {
+      province: '广东省',
+      city: '深圳市',
+      district: '龙华区',
+      address: DEFAULT_ADDRESS
+    };
     const newOrders = items.map((item) => {
       const id = nextOrderNumber();
       item.locked = true;
@@ -1123,10 +1178,10 @@
         paymentMethod: '',
         batchId,
         inventoryIds: [item.id],
-        province: '广东省',
-        city: '深圳市',
-        district: '龙华区',
-        address: DEFAULT_ADDRESS
+        province: unitAddress.province,
+        city: unitAddress.city,
+        district: unitAddress.district,
+        address: unitAddress.address
       };
     });
 
@@ -1186,6 +1241,25 @@
     populateCityOptions(dialog, selectedProvince, city, district);
   }
 
+  function applyUnitAddressToForm(dialog, unit) {
+    const selectedAddress = getUnitAddress(unit);
+    if (!selectedAddress) return;
+    populateRegionControls(
+      dialog,
+      selectedAddress.province,
+      selectedAddress.city,
+      selectedAddress.district
+    );
+    dialog.querySelector('#outbound-address').value = selectedAddress.address;
+  }
+
+  function setOutboundUnitAddressDisplay(dialog, addressText) {
+    const target = dialog.querySelector('#outbound-unit-address');
+    if (!target) return;
+    target.textContent = addressText || '请选择收货单位后展示具体地址';
+    target.classList.toggle('is-empty', !addressText);
+  }
+
   function renderOutboundProductItems(dialog, items, emptyText) {
     const container = dialog.querySelector('#outbound-products');
     if (!items.length) {
@@ -1241,6 +1315,7 @@
     const productPicker = dialog.querySelector('#manual-product-select');
     const productsCount = dialog.querySelector('#outbound-products-count');
     const paymentNote = dialog.querySelector('#payment-account-note');
+    const outboundUnitSelect = dialog.querySelector('#outbound-unit');
     const cancelConfirmBox = dialog.querySelector('#cancel-confirm-box');
     const cancelOrderBtn = dialog.querySelector('#outbound-cancel-order-btn');
     const saveBtn = dialog.querySelector('#outbound-save-btn');
@@ -1342,12 +1417,18 @@
         remark: ''
       };
 
-    dialog.querySelector('#outbound-unit').value =
+    outboundUnitSelect.value =
       mode === 'manual'
         ? ''
         : OUTBOUND_UNITS.includes(sourceOrder.unit)
           ? sourceOrder.unit
           : OUTBOUND_UNITS[0];
+    const initialOrderAddress = getOrderAddress(sourceOrder);
+    const initialUnitAddress = getUnitAddress(outboundUnitSelect.value);
+    setOutboundUnitAddressDisplay(
+      dialog,
+      initialOrderAddress || (initialUnitAddress ? initialUnitAddress.full : '')
+    );
     dialog.querySelector('#outbound-customer').value = sourceOrder.customer || '';
     dialog.querySelector('#outbound-phone').value = sourceOrder.phone || '';
     dialog.querySelector('#outbound-address').value = sourceOrder.address || '';
@@ -1461,6 +1542,11 @@
     dialog.querySelector('#outbound-form').addEventListener('change', (event) => {
       const field = event.target.closest('[data-field]');
       if (field) clearFieldError(dialog, field.dataset.field);
+      if (event.target.id === 'outbound-unit') {
+        const selectedAddress = getUnitAddress(event.target.value);
+        setOutboundUnitAddressDisplay(dialog, selectedAddress ? selectedAddress.full : '');
+        if (selectedAddress) applyUnitAddressToForm(dialog, event.target.value);
+      }
       if (event.target.id === 'outbound-payment-method') {
         paymentNote.hidden = event.target.value !== '闪回有品账户';
       }

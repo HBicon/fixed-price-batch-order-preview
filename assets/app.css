@@ -831,8 +831,33 @@ body.admin-body.modal-open {
 }
 
 .sales-table td:nth-child(4) {
-  max-width: 92px;
+  min-width: 156px;
+  max-width: 220px;
   white-space: normal;
+}
+
+.sales-unit-cell {
+  max-width: 220px;
+  white-space: normal !important;
+}
+
+.sales-unit-name,
+.sales-unit-address {
+  display: block;
+}
+
+.sales-unit-name {
+  color: #30343b;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.sales-unit-address {
+  margin-top: 2px;
+  color: #7a818c;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .sales-table td:nth-child(10),
@@ -1209,24 +1234,61 @@ body.admin-body.modal-open {
 
 .batch-unit-field {
   display: grid;
-  grid-template-columns: auto minmax(0, 260px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
   align-items: center;
-  gap: 8px 12px;
+  gap: 8px 14px;
   margin-top: 14px;
 }
 
-.batch-unit-field label {
+.batch-unit-control {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.batch-unit-control label {
   color: #4e5969;
   font-size: 13px;
   white-space: nowrap;
 }
 
-.batch-unit-field select {
+.batch-unit-control select {
   width: 100%;
 }
 
 .batch-unit-field .field-error {
+  grid-column: 1 / -1;
   min-height: 16px;
+  padding-top: 0;
+}
+
+.unit-address-card {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding: 7px 10px;
+  background: #f8fbff;
+  border: 1px solid #d8e9ff;
+  border-radius: 6px;
+  line-height: 1.45;
+}
+
+.unit-address-label {
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.unit-address-value,
+.unit-address-inline {
+  color: #2f3a4a;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.unit-address-value.is-empty,
+.unit-address-inline.is-empty {
+  color: #98a0ab;
 }
 
 .modal-tip {
@@ -1373,6 +1435,22 @@ body.admin-body.modal-open {
 .form-field select {
   width: 100%;
   min-width: 0;
+}
+
+.form-field > .unit-address-inline {
+  min-height: 18px;
+  display: flex;
+  align-items: flex-start;
+  margin-top: 4px;
+  grid-column: 2;
+  color: #59606b;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.form-field > .unit-address-inline.is-empty {
+  color: #98a0ab;
 }
 
 .required-mark {
@@ -1727,6 +1805,15 @@ body.admin-body.modal-open {
     gap: 6px;
   }
 
+  .batch-unit-control {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .unit-address-card {
+    width: 100%;
+  }
+
   .table-footer {
     align-items: flex-start;
     flex-direction: column;
@@ -1752,6 +1839,10 @@ body.admin-body.modal-open {
   }
 
   .field-error {
+    grid-column: 1;
+  }
+
+  .form-field > .unit-address-inline {
     grid-column: 1;
   }
 

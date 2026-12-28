@@ -584,12 +584,18 @@
             </div>
           </div>
           <div class="batch-unit-field">
-            <label for="batch-outbound-unit"><span class="required-mark">*</span>收货单位</label>
-            <select id="batch-outbound-unit" required>
-              <option value="">请选择收货单位</option>
-              <option value="有品-龙华大浪纷享城店">有品-龙华大浪纷享城店</option>
-              <option value="深圳TOB销售仓">深圳TOB销售仓</option>
-            </select>
+            <div class="batch-unit-control">
+              <label for="batch-outbound-unit"><span class="required-mark">*</span>收货单位</label>
+              <select id="batch-outbound-unit" required>
+                <option value="">请选择收货单位</option>
+                <option value="有品-龙华大浪纷享城店">有品-龙华大浪纷享城店</option>
+                <option value="深圳TOB销售仓">深圳TOB销售仓</option>
+              </select>
+            </div>
+            <div class="unit-address-card" id="batch-outbound-address">
+              <span class="unit-address-label">具体地址</span>
+              <span class="unit-address-value" id="batch-outbound-address-value">请选择收货单位后展示具体地址</span>
+            </div>
             <span class="field-error" id="batch-outbound-unit-error"></span>
           </div>
           <p class="modal-tip">
@@ -650,6 +656,7 @@
                   <option value="有品-龙华大浪纷享城店">有品-龙华大浪纷享城店</option>
                   <option value="深圳TOB销售仓">深圳TOB销售仓</option>
                 </select>
+                <div class="unit-address-inline" id="outbound-unit-address">请选择收货单位后展示具体地址</div>
                 <span class="field-error" data-error-for="unit"></span>
               </div>
               <div class="form-field">
