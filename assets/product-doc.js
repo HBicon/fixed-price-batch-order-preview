@@ -1,62 +1,123 @@
 (() => {
   'use strict';
 
-  function initTocHighlight() {
-    const links = Array.from(document.querySelectorAll('.doc-toc-link'));
-    if (links.length === 0) return;
-
-    const sections = links
-      .map((link) => {
-        const id = decodeURIComponent(link.getAttribute('href').slice(1));
-        const element = document.getElementById(id);
-        return element ? { id, element, links: [] } : null;
-      })
-      .filter(Boolean);
-
-    links.forEach((link) => {
-      const id = decodeURIComponent(link.getAttribute('href').slice(1));
-      const target = sections.find((section) => section.id === id);
-      if (target) target.links.push(link);
+  function setActiveToc(targetId) {
+    document.querySelectorAll('.doc-toc-item').forEach((item) => {
+      const active = item.getAttribute('data-doc-target') === targetId;
+      item.classList.toggle('is-active', active);
+      if (active) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
     });
+  }
 
-    const setActive = (id) => {
-      links.forEach((link) => link.classList.remove('is-active'));
-      const current = sections.find((section) => section.id === id);
-      if (current) current.links.forEach((link) => link.classList.add('is-active'));
+  function initTocHighlight() {
+    const items = Array.from(document.querySelectorAll('.doc-toc-item'));
+    if (!items.length) return;
+
+    const sections = items
+      .map((item) => document.getElementById(item.getAttribute('data-doc-target') || ''))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    setActiveToc(sections[0].id);
+
+    let ticking = false;
+    const updateActive = () => {
+      ticking = false;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveToc(sections[sections.length - 1].id);
+        return;
+      }
+      let active = sections[0];
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= 150) active = section;
+      });
+      setActiveToc(active.id);
     };
-
-    if ('IntersectionObserver' in window) {
-      const visible = new Map();
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            visible.set(entry.target.id, entry.isIntersecting);
-          });
-          const active = sections.find((section) => visible.get(section.id));
-          if (active) setActive(active.id);
-        },
-        { rootMargin: '-84px 0px -68% 0px', threshold: [0, 1] }
-      );
-      sections.forEach((section) => observer.observe(section.element));
-      return;
-    }
-
     window.addEventListener(
       'scroll',
       () => {
-        let active = sections[0];
-        sections.forEach((section) => {
-          if (section.element.getBoundingClientRect().top <= 96) active = section;
-        });
-        if (active) setActive(active.id);
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateActive);
+        }
       },
       { passive: true }
     );
+    window.addEventListener('resize', updateActive);
+
+    items.forEach((item) => {
+      item.addEventListener('click', () => {
+        const targetId = item.getAttribute('data-doc-target') || '';
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        setActiveToc(targetId);
+        target.scrollIntoView({ block: 'start' });
+        if (window.location.hash !== `#${targetId}`) {
+          window.history.replaceState(null, '', `#${targetId}`);
+        }
+        if (window.innerWidth <= 960) {
+          const details = document.querySelector('.doc-toc-details');
+          if (details) details.open = false;
+        }
+      });
+    });
   }
 
-  function closeMobileToc() {
-    const details = document.querySelector('.doc-mobile-toc');
-    if (details) details.open = false;
+  function initVersionSwitcher() {
+    const buttons = Array.from(
+      document.querySelectorAll('[data-action="switch-doc-version"]')
+    );
+    const panels = Array.from(document.querySelectorAll('[data-version-panel]'));
+    if (!buttons.length || !panels.length) return;
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const version = button.getAttribute('data-version');
+        buttons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-version-panel') !== version;
+        });
+      });
+    });
+  }
+
+  function initFlowchartDialog() {
+    const dialog = document.getElementById('doc-flowchart-dialog');
+    if (!dialog) return;
+
+    const open = () => {
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    };
+
+    const close = () => {
+      if (typeof dialog.close === 'function') {
+        if (dialog.open) dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+    };
+
+    document.querySelectorAll('[data-action="open-flowchart"]').forEach((button) => {
+      button.addEventListener('click', open);
+    });
+    document.querySelectorAll('[data-action="close-flowchart"]').forEach((button) => {
+      button.addEventListener('click', close);
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
   }
 
   function showToast(message) {
@@ -80,16 +141,17 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const tocDetails = document.querySelector('.doc-toc-details');
+    if (tocDetails && window.innerWidth <= 960) tocDetails.open = false;
+
+    initVersionSwitcher();
     initTocHighlight();
+    initFlowchartDialog();
 
-    document.querySelectorAll('.doc-mobile-toc a').forEach((link) => {
-      link.addEventListener('click', closeMobileToc);
-    });
+    const printButton = document.getElementById('doc-print-btn');
+    if (printButton) printButton.addEventListener('click', () => window.print());
 
-    const printBtn = document.getElementById('doc-print-btn');
-    if (printBtn) printBtn.addEventListener('click', () => window.print());
-
-    const copyBtn = document.getElementById('doc-copy-btn');
-    if (copyBtn) copyBtn.addEventListener('click', copyPageLink);
+    const copyButton = document.getElementById('doc-copy-btn');
+    if (copyButton) copyButton.addEventListener('click', copyPageLink);
   });
 })();
