@@ -362,6 +362,12 @@ button {
   border-color: #b2ddff;
 }
 
+.doc-meta-chip--spec {
+  color: #6941c6;
+  background: #f5f1ff;
+  border-color: #ddd0ff;
+}
+
 .doc-cover-actions {
   display: flex;
   flex-wrap: wrap;
@@ -560,6 +566,82 @@ button {
 
 .version-history-wrap {
   margin-top: 2px;
+}
+
+.doc-detail-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 38px 24px;
+  padding: 12px 14px;
+  background: #f7fafc;
+  border: 1px solid #dbe6ec;
+  border-radius: 10px;
+}
+
+.doc-detail-toolbar-copy {
+  min-width: 0;
+}
+
+.doc-detail-toolbar-copy strong {
+  display: block;
+  color: #1d3345;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.doc-detail-toolbar-copy p {
+  margin: 2px 0 0;
+  color: #667085;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.doc-detail-toolbar-actions {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.doc-detail-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.doc-detail-count--test {
+  color: #175cd3;
+  background: #eef6ff;
+  border-color: #c7dffb;
+}
+
+.doc-detail-count--tech {
+  color: #6941c6;
+  background: #f5f1ff;
+  border-color: #ddd0ff;
+}
+
+.doc-detail-toggle {
+  min-height: 32px;
+  color: #0f6b5f;
+  background: #fff;
+  border-color: #bfe0d9;
+}
+
+.doc-detail-toggle:hover {
+  color: #0b5f59;
+  background: #f1fbf8;
+  border-color: #a4d6cb;
 }
 
 .doc-section {
@@ -994,6 +1076,110 @@ button {
   line-height: 1.6;
 }
 
+.doc-detail {
+  margin: 14px 0 16px;
+  overflow: hidden;
+  background: #fbfcfd;
+  border: 1px solid #dfe6ec;
+  border-left: 3px solid #84a9d8;
+  border-radius: 9px;
+}
+
+.doc-detail--test {
+  background: #fafcff;
+  border-left-color: #6b9fe6;
+}
+
+.doc-detail--tech {
+  background: #fcfbff;
+  border-left-color: #8b73c9;
+}
+
+.doc-detail > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.doc-detail > summary::-webkit-details-marker {
+  display: none;
+}
+
+.doc-detail > summary:hover {
+  background: rgba(236, 243, 249, 0.55);
+}
+
+.doc-detail[open] > summary {
+  border-bottom: 1px solid #e5ebf0;
+}
+
+.doc-detail-audience {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.doc-detail--test .doc-detail-audience {
+  color: #175cd3;
+  background: #eef6ff;
+  border-color: #c7dffb;
+}
+
+.doc-detail--tech .doc-detail-audience {
+  color: #6941c6;
+  background: #f3efff;
+  border-color: #d9cbf8;
+}
+
+.doc-detail-title {
+  min-width: 0;
+  flex: 1;
+  color: #2f3d4f;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.doc-detail-hint {
+  flex: 0 0 auto;
+  color: #667085;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.doc-detail-hint::after {
+  content: "展开";
+}
+
+.doc-detail[open] .doc-detail-hint::after {
+  content: "收起";
+}
+
+.doc-detail-body {
+  padding: 2px 14px 12px;
+}
+
+.doc-detail-body > :first-child {
+  margin-top: 10px;
+}
+
+.doc-detail-body > :last-child {
+  margin-bottom: 0;
+}
+
 .fact-tag {
   display: inline-flex;
   align-items: center;
@@ -1323,6 +1509,22 @@ button {
     padding: 22px 18px;
   }
 
+  .doc-detail-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    margin: 0 18px 18px;
+  }
+
+  .doc-detail-toolbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .doc-detail-toggle {
+    width: 100%;
+    min-height: 44px;
+  }
+
   .doc-section-title h2 {
     font-size: 18px;
   }
@@ -1352,6 +1554,15 @@ button {
 
   .version-workspace {
     margin: 0 12px 16px;
+  }
+
+  .doc-detail-toolbar {
+    margin: 0 12px 16px;
+  }
+
+  .doc-detail > summary {
+    align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .version-panel {
@@ -1391,6 +1602,7 @@ button {
 
   .review-topbar,
   .doc-toc,
+  .doc-detail-toolbar,
   .doc-toast,
   .doc-cover-actions,
   .doc-flowchart-dialog,
@@ -1461,5 +1673,15 @@ button {
 
   .doc-flowchart-img {
     min-width: 0;
+  }
+
+  .doc-detail {
+    break-inside: avoid;
+    background: #fff;
+    border-color: #cbd5e1;
+  }
+
+  .doc-detail-hint {
+    display: none;
   }
 }

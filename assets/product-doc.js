@@ -120,6 +120,53 @@
     });
   }
 
+  function initDocDetails() {
+    const details = Array.from(document.querySelectorAll('details.doc-detail'));
+    const toggle = document.getElementById('doc-detail-toggle');
+    if (!details.length || !toggle) return;
+
+    let printOpenState = null;
+
+    const syncToggle = () => {
+      const allOpen = details.every((item) => item.open);
+      toggle.textContent = allOpen
+        ? '收起测试 / 技术细节'
+        : '展开测试 / 技术细节';
+      toggle.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    };
+
+    toggle.addEventListener('click', () => {
+      const shouldOpen = !details.every((item) => item.open);
+      details.forEach((item) => {
+        item.open = shouldOpen;
+      });
+      syncToggle();
+    });
+
+    details.forEach((item) => {
+      item.addEventListener('toggle', syncToggle);
+    });
+
+    window.addEventListener('beforeprint', () => {
+      if (printOpenState) return;
+      printOpenState = details.map((item) => item.open);
+      details.forEach((item) => {
+        item.open = true;
+      });
+    });
+
+    window.addEventListener('afterprint', () => {
+      if (!printOpenState) return;
+      details.forEach((item, index) => {
+        item.open = Boolean(printOpenState[index]);
+      });
+      printOpenState = null;
+      syncToggle();
+    });
+
+    syncToggle();
+  }
+
   function showToast(message) {
     const existing = document.querySelector('.doc-toast');
     if (existing) existing.remove();
@@ -147,6 +194,7 @@
     initVersionSwitcher();
     initTocHighlight();
     initFlowchartDialog();
+    initDocDetails();
 
     const printButton = document.getElementById('doc-print-btn');
     if (printButton) printButton.addEventListener('click', () => window.print());
