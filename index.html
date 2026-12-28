@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="闪回有品一口价库存批量下单与销售报表出库单静态评审原型"
+    />
+    <title>一口价｜闪回有品</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/app.css" />
+    <link rel="stylesheet" href="./assets/admin-shell.css" />
+  </head>
+  <body class="admin-body">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <div
+      class="admin-shell"
+      id="admin-shell"
+      data-storage-key="flashback-fixed-price-batch-shell-collapsed"
+    >
+      <aside class="admin-sider" id="admin-sider" aria-label="后台菜单">
+        <div class="admin-sider-brand">
+          <a class="admin-brand" href="#fixed-price" aria-label="闪回有品一口价首页">
+            <span class="admin-brand-mark brand-mark-flash" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.8a9.2 9.2 0 1 0 9.2 9.2A9.2 9.2 0 0 0 12 2.8Z"
+                  fill="#12a88a"
+                />
+                <path
+                  d="M13.7 5.7 8.1 12.4h3.2l-.9 5.8 5.5-6.8h-3.1l.9-5.7Z"
+                  fill="#fff"
+                />
+              </svg>
+            </span>
+            <span class="admin-brand-text">
+              <strong>闪回有品</strong>
+              <small>库存与销售</small>
+            </span>
+          </a>
+          <button
+            class="admin-sider-close"
+            id="admin-sider-close"
+            type="button"
+            aria-label="关闭菜单"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="admin-menu" aria-label="主导航">
+          <div class="admin-menu-group" aria-labelledby="menu-group-inventory">
+            <div class="admin-menu-group-title" id="menu-group-inventory">库存管理</div>
+            <a
+              class="admin-menu-item nav-item"
+              href="#store-inventory"
+              data-nav="store-inventory"
+              title="门店库存"
+            >
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Z" />
+                  <path d="M4 8.5V16l8 4 8-4V8.5M12 13v7" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">门店库存</span>
+            </a>
+            <a
+              class="admin-menu-item nav-item is-active"
+              href="#fixed-price"
+              data-nav="fixed-price"
+              aria-current="page"
+              title="一口价"
+            >
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5h7l9 9-6 6-9-9V5Z" />
+                  <circle cx="8.2" cy="9.2" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">一口价</span>
+            </a>
+          </div>
+
+          <div class="admin-menu-group" aria-labelledby="menu-group-sales">
+            <div class="admin-menu-group-title" id="menu-group-sales">销售管理</div>
+            <a
+              class="admin-menu-item nav-item"
+              href="#sales-report"
+              data-nav="sales-report"
+              title="销售报表"
+            >
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">销售报表</span>
+            </a>
+            <a
+              class="admin-menu-item nav-item"
+              href="#sales-detail"
+              data-nav="sales-detail"
+              title="销售明细"
+            >
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 4h10M7 9h10M7 14h7M7 19h5" />
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">销售明细</span>
+            </a>
+            <a
+              class="admin-menu-item nav-item"
+              href="#after-sales"
+              data-nav="after-sales"
+              title="售后列表"
+            >
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7" />
+                  <path d="M4 4v4.7h4.7M12 8v4.5l3 1.8" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">售后列表</span>
+            </a>
+          </div>
+
+          <div class="admin-menu-group" aria-labelledby="menu-group-report">
+            <div class="admin-menu-group-title" id="menu-group-report">报表管理</div>
+            <a
+              class="admin-menu-item nav-item"
+              href="#inventory-report"
+              data-nav="inventory-report"
+              title="库存报表"
+            >
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 4h14v16H5z" />
+                  <path d="M8 15v-3M12 15V8M16 15v-5" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">库存报表</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="admin-sider-footer">
+          <div class="admin-sider-status"><span>原型版本</span><strong>v1.0</strong></div>
+          <div class="admin-sider-status">
+            <span>运行状态</span><strong><i aria-hidden="true"></i>静态演示</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button
+              class="admin-sidebar-trigger"
+              id="admin-sidebar-trigger"
+              type="button"
+              aria-controls="admin-sider"
+              aria-expanded="true"
+              aria-label="收起菜单"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div class="admin-header-title" id="admin-header-title">一口价</div>
+            <span class="admin-header-divider" aria-hidden="true"></span>
+            <span class="admin-env"><i aria-hidden="true"></i><span>脱敏演示</span></span>
+          </div>
+          <div class="admin-header-right">
+            <button class="button button-quiet header-export-btn" id="header-export-btn" type="button">
+              导出列表
+            </button>
+            <div class="admin-user" aria-label="当前用户：演示用户">
+              <span class="admin-avatar" aria-hidden="true">演</span>
+              <span class="admin-user-name">演示用户</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="workspace admin-workspace" id="main-content">
+          <div class="context-line">
+            <div class="breadcrumb" aria-label="面包屑">
+              <span>闪回有品</span>
+              <b id="breadcrumb-group">库存管理</b>
+              <span id="breadcrumb-page">一口价</span>
+            </div>
+          </div>
+
+          <div class="page-head page-head-compact">
+            <div>
+              <h1 id="page-title">一口价</h1>
+              <p id="page-subtitle">选择可用的一口价商品，批量生成销售出库单。</p>
+            </div>
+            <span class="demo-pill">合成数据 · 静态评审</span>
+          </div>
+
+          <section
+            class="page-view"
+            id="fixed-price-page"
+            data-page="fixed-price"
+            aria-labelledby="page-title"
+          >
+            <section class="panel filter-panel" aria-label="一口价筛选">
+              <div class="filter-fields">
+                <label class="filter-field">
+                  <span class="filter-label">条码</span>
+                  <input
+                    id="inventory-barcode-filter"
+                    type="text"
+                    placeholder="请输入条码"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="filter-field">
+                  <span class="filter-label">品牌</span>
+                  <select id="inventory-brand-filter">
+                    <option value="all">全部品牌</option>
+                    <option value="小米">小米</option>
+                    <option value="OPPO">OPPO</option>
+                    <option value="vivo">vivo</option>
+                    <option value="华为">华为</option>
+                    <option value="其他手机">其他手机</option>
+                  </select>
+                </label>
+              </div>
+              <div class="filter-actions">
+                <button class="btn" id="inventory-reset-btn" type="button">重置</button>
+                <button class="btn btn-primary" id="inventory-query-btn" type="button">查询</button>
+                <button
+                  class="btn btn-text filter-expand-btn"
+                  id="inventory-expand-btn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="inventory-extra-filters"
+                >
+                  展开
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="m6 8 4 4 4-4" />
+                  </svg>
+                </button>
+              </div>
+              <div class="filter-extra" id="inventory-extra-filters" hidden>
+                <label class="filter-field">
+                  <span class="filter-label">检测级别</span>
+                  <select id="inventory-grade-filter">
+                    <option value="all">全部级别</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                  </select>
+                </label>
+                <label class="filter-field">
+                  <span class="filter-label">库存锁定</span>
+                  <select id="inventory-lock-filter">
+                    <option value="all">全部状态</option>
+                    <option value="no">否（可下单）</option>
+                    <option value="yes">是（已锁定）</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <section class="panel table-panel" aria-labelledby="inventory-table-title">
+              <div class="panel-header">
+                <h2 id="inventory-table-title">查询表格</h2>
+                <div class="panel-actions">
+                  <button
+                    class="btn btn-primary batch-order-btn"
+                    id="batch-order-btn"
+                    type="button"
+                    disabled
+                  >
+                    批量下单
+                    <span class="batch-count" id="batch-count" hidden>0</span>
+                  </button>
+                  <button class="btn" id="inventory-export-btn" type="button">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path d="M10 3v9M6.5 8.5 10 12l3.5-3.5M4 15.5h12" />
+                    </svg>
+                    导出
+                  </button>
+                  <button class="btn icon-btn" id="inventory-refresh-btn" type="button" aria-label="刷新列表" title="刷新列表">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                      <path d="M16 10a6 6 0 1 1-1.8-4.3L16 7.5" />
+                      <path d="M16 3.8v3.7h-3.7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="selection-bar" id="inventory-selection-bar" hidden>
+                <span class="selection-dot" aria-hidden="true"></span>
+                <span>
+                  已选择 <strong id="selection-count">0</strong> 件商品，合计一口价
+                  <strong id="selection-total">¥0.00</strong>
+                </span>
+                <button class="btn btn-text selection-clear" id="clear-selection-btn" type="button">
+                  清空选择
+                </button>
+              </div>
+
+              <div class="table-scroll" role="region" aria-label="一口价库存表格" tabindex="0">
+                <table class="data-table inventory-table" id="inventory-table">
+                  <thead>
+                    <tr>
+                      <th class="check-cell">
+                        <input
+                          type="checkbox"
+                          id="inventory-select-all"
+                          aria-label="选择当前筛选结果中全部可下单商品"
+                        />
+                      </th>
+                      <th>条码</th>
+                      <th>品牌</th>
+                      <th>机型</th>
+                      <th>一口价</th>
+                      <th>检测详情</th>
+                      <th>IMEI</th>
+                      <th>单位</th>
+                      <th>2C检测等级</th>
+                      <th>检测级别</th>
+                      <th>存储容量</th>
+                      <th>库存锁定</th>
+                      <th>入库日期</th>
+                      <th class="operation-cell">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-table-body"></tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <span id="inventory-table-summary">共 0 条记录</span>
+                <span class="table-footnote">勾选商品后点击「批量下单」生成出库单</span>
+              </div>
+            </section>
+          </section>
+
+          <section
+            class="page-view"
+            id="sales-report-page"
+            data-page="sales-report"
+            aria-labelledby="page-title"
+            hidden
+          >
+            <section class="panel filter-panel" aria-label="销售报表筛选">
+              <div class="filter-fields">
+                <label class="filter-field">
+                  <span class="filter-label">出库单号</span>
+                  <input
+                    id="sales-number-filter"
+                    type="text"
+                    placeholder="请输入出库单号"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="filter-field">
+                  <span class="filter-label">出库单位</span>
+                  <select id="sales-unit-filter">
+                    <option value="all">全部出库单位</option>
+                    <option value="有品-龙华大浪纷享城店">有品-龙华大浪纷享城店</option>
+                    <option value="深圳TOB销售仓">深圳TOB销售仓</option>
+                  </select>
+                </label>
+              </div>
+              <div class="filter-actions">
+                <button class="btn" id="sales-reset-btn" type="button">重置</button>
+                <button class="btn btn-primary" id="sales-query-btn" type="button">查询</button>
+                <button
+                  class="btn btn-text filter-expand-btn"
+                  id="sales-expand-btn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="sales-extra-filters"
+                >
+                  展开
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="m6 8 4 4 4-4" />
+                  </svg>
+                </button>
+              </div>
+              <div class="filter-extra" id="sales-extra-filters" hidden>
+                <label class="filter-field">
+                  <span class="filter-label">出库单状态</span>
+                  <select id="sales-status-filter">
+                    <option value="all">全部状态</option>
+                    <option value="待付款">待付款</option>
+                    <option value="已出库">已出库</option>
+                    <option value="撤销">撤销</option>
+                  </select>
+                </label>
+                <label class="filter-field">
+                  <span class="filter-label">收款方式</span>
+                  <select id="sales-payment-filter">
+                    <option value="all">全部方式</option>
+                    <option value="微信">微信</option>
+                    <option value="支付宝">支付宝</option>
+                    <option value="闪回有品账户">闪回有品账户</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <section class="panel table-panel" aria-labelledby="sales-table-title">
+              <div class="panel-header">
+                <h2 id="sales-table-title">查询表格</h2>
+                <div class="panel-actions">
+                  <button class="btn btn-primary" id="sales-new-btn" type="button">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                      <path d="M10 4v12M4 10h12" />
+                    </svg>
+                    新建
+                  </button>
+                  <button class="btn" id="sales-export-btn" type="button">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path d="M10 3v9M6.5 8.5 10 12l3.5-3.5M4 15.5h12" />
+                    </svg>
+                    导出
+                  </button>
+                  <button class="btn icon-btn" id="sales-refresh-btn" type="button" aria-label="刷新列表" title="刷新列表">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                      <path d="M16 10a6 6 0 1 1-1.8-4.3L16 7.5" />
+                      <path d="M16 3.8v3.7h-3.7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="batch-banner" id="sales-batch-banner" hidden>
+                <div class="batch-banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M4 6h12v9H4z" />
+                    <path d="M7 6V4.5h6V6M7 10h6M7 12.8h4" />
+                  </svg>
+                </div>
+                <div class="batch-banner-copy">
+                  <strong id="sales-batch-banner-title">本次批量下单已生成出库单</strong>
+                  <span id="sales-batch-banner-desc"></span>
+                </div>
+                <div class="batch-banner-actions">
+                  <button class="btn btn-text" id="sales-batch-dismiss-btn" type="button">稍后处理</button>
+                  <button class="btn btn-primary" id="sales-batch-pay-btn" type="button">继续付款</button>
+                </div>
+              </div>
+
+              <div class="table-scroll" role="region" aria-label="销售报表表格" tabindex="0">
+                <table class="data-table sales-table" id="sales-table">
+                  <thead>
+                    <tr>
+                      <th>客户名称</th>
+                      <th>电话</th>
+                      <th>出库单号</th>
+                      <th>出库单位</th>
+                      <th class="num-cell">数量</th>
+                      <th>出库单状态</th>
+                      <th class="num-cell">销售价格</th>
+                      <th>交易流水号</th>
+                      <th>创建日期</th>
+                      <th>销售人</th>
+                      <th>出库人</th>
+                      <th>备注</th>
+                      <th class="operation-cell">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sales-table-body"></tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <span id="sales-table-summary">共 0 条记录</span>
+                <span class="table-footnote">付款出库后，库存锁定状态保持为「是」</span>
+              </div>
+            </section>
+          </section>
+
+          <section
+            class="page-view"
+            id="placeholder-page"
+            data-page="placeholder"
+            aria-labelledby="placeholder-title"
+            hidden
+          >
+            <div class="panel placeholder-card">
+              <div class="placeholder-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="11" width="30" height="26" rx="4" />
+                  <path d="M16 20h16M16 26h10M16 32h7" />
+                </svg>
+              </div>
+              <h2 id="placeholder-title">当前菜单为信息架构占位</h2>
+              <p id="placeholder-description">
+                本次评审聚焦「一口价批量下单」与「销售报表出库单」完整链路。
+              </p>
+              <a class="btn btn-primary" href="#fixed-price">返回一口价列表</a>
+            </div>
+          </section>
+
+          <footer class="workspace-footer">
+            静态评审原型 · 全部商品、客户、电话、IMEI 与交易流水均为合成脱敏数据 · 不连接真实支付或业务系统
+          </footer>
+        </main>
+      </div>
+
+      <button class="admin-mask" id="admin-mask" type="button" aria-label="关闭菜单"></button>
+    </div>
+
+    <div class="modal-root" id="modal-root" hidden></div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <template id="batch-summary-template">
+      <div class="modal-backdrop" data-modal-backdrop></div>
+      <section
+        class="modal-dialog modal-dialog-batch"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="batch-summary-title"
+        tabindex="-1"
+      >
+        <header class="modal-header">
+          <div>
+            <h2 id="batch-summary-title">批量下单确认</h2>
+            <p id="batch-summary-subtitle">请核对选中订单与合计一口价，确认后生成销售出库单。</p>
+          </div>
+          <button class="modal-close" type="button" data-modal-close aria-label="关闭弹窗">×</button>
+        </header>
+        <div class="modal-body">
+          <div class="batch-summary-head">
+            <span class="section-kicker">选中订单</span>
+            <span class="batch-summary-count">共 <strong id="batch-summary-count">0</strong> 件</span>
+          </div>
+          <div class="table-scroll batch-summary-table-wrap" tabindex="0">
+            <table class="data-table batch-summary-table">
+              <thead>
+                <tr>
+                  <th>条码</th>
+                  <th>品牌 / 机型</th>
+                  <th>IMEI</th>
+                  <th>单位</th>
+                  <th class="num-cell">一口价</th>
+                </tr>
+              </thead>
+              <tbody id="batch-summary-body"></tbody>
+            </table>
+          </div>
+          <div class="batch-total-card">
+            <div>
+              <span>订单数量</span>
+              <strong id="batch-summary-quantity">0 件</strong>
+            </div>
+            <div class="batch-total-main">
+              <span>合计一口价</span>
+              <strong id="batch-summary-total">¥0.00</strong>
+            </div>
+          </div>
+          <p class="modal-tip">
+            点击「去付款」后，系统按每件商品生成一张出库单，并在销售报表中展示对应数量。
+          </p>
+        </div>
+        <footer class="modal-footer">
+          <button class="btn" id="batch-cancel-btn" type="button">取消</button>
+          <button class="btn btn-primary" id="batch-go-pay-btn" type="button">去付款</button>
+        </footer>
+      </section>
+    </template>
+
+    <template id="outbound-modal-template">
+      <div class="modal-backdrop" data-modal-backdrop></div>
+      <section
+        class="modal-dialog modal-dialog-wide"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="outbound-modal-title"
+        tabindex="-1"
+      >
+        <header class="modal-header">
+          <div>
+            <div class="modal-title-line">
+              <h2 id="outbound-modal-title">新建</h2>
+              <span class="status-badge" id="outbound-status-badge" hidden></span>
+            </div>
+            <p id="outbound-modal-note"></p>
+          </div>
+          <button class="modal-close" type="button" data-modal-close aria-label="关闭弹窗">×</button>
+        </header>
+        <div class="modal-body">
+          <section class="outbound-products-section" id="outbound-product-section" hidden>
+            <div class="batch-summary-head">
+              <span class="section-kicker">商品明细</span>
+              <span class="batch-summary-count" id="outbound-products-count"></span>
+            </div>
+            <div class="manual-product-picker" id="manual-product-picker-wrap" hidden>
+              <label for="manual-product-select">关联一口价商品</label>
+              <select id="manual-product-select"></select>
+            </div>
+            <div class="outbound-products" id="outbound-products"></div>
+          </section>
+
+          <div class="section-divider"><span>订单信息</span></div>
+
+          <form id="outbound-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="outbound-number">出库单号</label>
+                <input id="outbound-number" type="text" readonly />
+              </div>
+              <div class="form-field">
+                <label for="outbound-unit"><span class="required-mark">*</span>出库单位</label>
+                <select id="outbound-unit" data-field="unit" required>
+                  <option value="">请输入或选择</option>
+                  <option value="有品-龙华大浪纷享城店">有品-龙华大浪纷享城店</option>
+                  <option value="深圳TOB销售仓">深圳TOB销售仓</option>
+                </select>
+                <span class="field-error" data-error-for="unit"></span>
+              </div>
+              <div class="form-field">
+                <span class="form-label">总价(¥)</span>
+                <div class="total-value" id="outbound-total">0.00</div>
+              </div>
+
+              <div class="form-field">
+                <label for="outbound-customer"><span class="required-mark">*</span>客户(顾客)</label>
+                <input
+                  id="outbound-customer"
+                  type="text"
+                  data-field="customer"
+                  placeholder="请输入客户名称"
+                  maxlength="40"
+                  required
+                />
+                <span class="field-error" data-error-for="customer"></span>
+              </div>
+              <div class="form-field">
+                <label for="outbound-phone"><span class="required-mark">*</span>电话</label>
+                <input
+                  id="outbound-phone"
+                  type="tel"
+                  inputmode="numeric"
+                  data-field="phone"
+                  placeholder="请输入 11 位手机号"
+                  maxlength="11"
+                  required
+                />
+                <span class="field-error" data-error-for="phone"></span>
+              </div>
+              <div class="form-field">
+                <label for="outbound-province"><span class="required-mark">*</span>省</label>
+                <select id="outbound-province" data-field="province" required>
+                  <option value="">请选择</option>
+                </select>
+                <span class="field-error" data-error-for="province"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="outbound-city"><span class="required-mark">*</span>市</label>
+                <select id="outbound-city" data-field="city" required>
+                  <option value="">请选择</option>
+                </select>
+                <span class="field-error" data-error-for="city"></span>
+              </div>
+              <div class="form-field">
+                <label for="outbound-district"><span class="required-mark">*</span>区</label>
+                <select id="outbound-district" data-field="district" required>
+                  <option value="">请选择</option>
+                </select>
+                <span class="field-error" data-error-for="district"></span>
+              </div>
+              <div class="form-field">
+                <label for="outbound-address"><span class="required-mark">*</span>详细地址</label>
+                <input
+                  id="outbound-address"
+                  type="text"
+                  data-field="address"
+                  placeholder="请输入详细地址"
+                  maxlength="80"
+                  required
+                />
+                <span class="field-error" data-error-for="address"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="outbound-payment-method"><span class="required-mark">*</span>收款方式</label>
+                <select id="outbound-payment-method" data-field="paymentMethod" required>
+                  <option value="">请输入或选择</option>
+                  <option value="微信">微信</option>
+                  <option value="支付宝">支付宝</option>
+                  <option value="闪回有品账户">闪回有品账户</option>
+                </select>
+                <span class="field-error" data-error-for="paymentMethod"></span>
+              </div>
+              <div class="form-field">
+                <label for="outbound-salesperson"><span class="required-mark">*</span>销售人员</label>
+                <select id="outbound-salesperson" data-field="salesperson" required>
+                  <option value="">请输入或选择</option>
+                  <option value="销售员 A（演示）">销售员 A（演示）</option>
+                  <option value="销售员 B（演示）">销售员 B（演示）</option>
+                </select>
+                <span class="field-error" data-error-for="salesperson"></span>
+              </div>
+              <div class="form-field">
+                <label for="outbound-remark">备注</label>
+                <input
+                  id="outbound-remark"
+                  type="text"
+                  data-field="remark"
+                  placeholder="请输入备注"
+                  maxlength="80"
+                />
+              </div>
+            </div>
+
+            <div class="payment-account-note" id="payment-account-note" hidden>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M10 2.8 3.8 5.4v4.4c0 3.8 2.5 6.5 6.2 7.4 3.7-.9 6.2-3.6 6.2-7.4V5.4L10 2.8Z" />
+                <path d="m7.2 10 1.8 1.8 3.8-4" />
+              </svg>
+              <span>使用闪回有品账户支付：演示环境不会扣减真实资金，确认后模拟支付并生成交易流水。</span>
+            </div>
+
+            <div class="cancel-confirm-box" id="cancel-confirm-box" hidden>
+              <div>
+                <strong>确认撤销本次出库单？</strong>
+                <span id="cancel-confirm-text">撤销后不可恢复，对应一口价库存将自动解锁。</span>
+              </div>
+              <div class="cancel-confirm-actions">
+                <button class="btn" id="cancel-confirm-back" type="button">返回修改</button>
+                <button class="btn btn-danger" id="cancel-confirm-submit" type="button">确认撤销</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <footer class="modal-footer">
+          <span class="modal-footer-hint" id="outbound-mode-hint"></span>
+          <div class="modal-footer-actions">
+            <button class="btn btn-danger-outline" id="outbound-cancel-order-btn" type="button">
+              撤销订单
+            </button>
+            <button class="btn" id="outbound-save-btn" type="button">创建订单</button>
+            <button class="btn btn-primary" id="outbound-pay-btn" type="button">付款出库</button>
+            <button class="btn" id="outbound-view-close-btn" type="button" hidden>关闭</button>
+          </div>
+        </footer>
+      </section>
+    </template>
+
+    <script src="./assets/admin-shell.js"></script>
+    <script src="./assets/app.js"></script>
+  </body>
+</html>
