@@ -180,9 +180,29 @@
             <button class="button button-quiet header-export-btn" id="header-export-btn" type="button">
               导出列表
             </button>
-            <div class="admin-user" aria-label="当前用户：演示用户">
-              <span class="admin-avatar" aria-hidden="true">演</span>
-              <span class="admin-user-name">演示用户</span>
+            <button
+              class="button header-app-btn"
+              id="header-app-btn"
+              type="button"
+              aria-label="打开闪回有品 App 查看采购订单"
+            >
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5.5" y="2.5" width="9" height="15" rx="2" />
+                <path d="M8.5 5.2h3M9 14.7h2" />
+              </svg>
+              <span class="header-app-btn-label">闪回有品 App</span>
+              <span class="header-app-count" id="header-app-count" hidden>0</span>
+            </button>
+            <div class="admin-user header-account" aria-label="当前登录手机号与闪回有品账户">
+              <span class="admin-avatar" aria-hidden="true">闪</span>
+              <label class="header-account-control">
+                <span class="header-account-caption">登录手机号</span>
+                <select
+                  class="header-account-select"
+                  id="login-account-select"
+                  aria-label="切换当前登录手机号"
+                ></select>
+              </label>
             </div>
           </div>
         </header>
@@ -756,11 +776,31 @@
             </div>
 
             <div class="payment-account-note" id="payment-account-note" hidden>
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M10 2.8 3.8 5.4v4.4c0 3.8 2.5 6.5 6.2 7.4 3.7-.9 6.2-3.6 6.2-7.4V5.4L10 2.8Z" />
-                <path d="m7.2 10 1.8 1.8 3.8-4" />
-              </svg>
-              <span>使用闪回有品账户支付：演示环境不会扣减真实资金，确认后模拟支付并生成交易流水。</span>
+              <div class="payment-account-head">
+                <div class="payment-account-title">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M10 2.8 3.8 5.4v4.4c0 3.8 2.5 6.5 6.2 7.4 3.7-.9 6.2-3.6 6.2-7.4V5.4L10 2.8Z" />
+                    <path d="m7.2 10 1.8 1.8 3.8-4" />
+                  </svg>
+                  <strong>闪回有品账户</strong>
+                </div>
+                <span class="account-state-badge" id="payment-account-status">可支付</span>
+              </div>
+              <div class="payment-account-grid">
+                <div>
+                  <span id="payment-account-phone-label">登录手机号</span>
+                  <strong id="payment-login-phone">-</strong>
+                </div>
+                <div>
+                  <span id="payment-account-balance-label">账户可用余额</span>
+                  <strong id="payment-account-balance">-</strong>
+                </div>
+                <div>
+                  <span id="payment-account-needed-label">本单需支付</span>
+                  <strong id="payment-account-needed">-</strong>
+                </div>
+              </div>
+              <p class="payment-account-message" id="payment-account-message" aria-live="polite"></p>
             </div>
 
             <div class="cancel-confirm-box" id="cancel-confirm-box" hidden>
@@ -784,6 +824,70 @@
             <button class="btn" id="outbound-save-btn" type="button">创建订单</button>
             <button class="btn btn-primary" id="outbound-pay-btn" type="button">付款出库</button>
             <button class="btn" id="outbound-view-close-btn" type="button" hidden>关闭</button>
+          </div>
+        </footer>
+      </section>
+    </template>
+
+    <template id="app-orders-template">
+      <div class="modal-backdrop" data-modal-backdrop></div>
+      <section
+        class="modal-dialog modal-dialog-app"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="app-orders-title"
+        tabindex="-1"
+      >
+        <header class="modal-header">
+          <div>
+            <div class="modal-title-line">
+              <span class="app-preview-badge">App 预览</span>
+              <h2 id="app-orders-title">闪回有品 App</h2>
+            </div>
+            <p>查看当前登录手机号对应的采购订单</p>
+          </div>
+          <button class="modal-close" type="button" data-modal-close aria-label="关闭闪回有品 App">×</button>
+        </header>
+        <div class="modal-body app-orders-body">
+          <div class="app-phone-shell">
+            <div class="app-topbar">
+              <div>
+                <strong>我的采购订单</strong>
+                <span>闪回有品 App</span>
+              </div>
+              <span class="app-status-pill" id="app-account-status">可支付</span>
+            </div>
+            <section class="app-account-card" aria-label="当前闪回有品账户">
+              <div class="app-account-primary">
+                <div>
+                  <span>当前登录手机号</span>
+                  <strong id="app-login-phone">-</strong>
+                </div>
+                <div class="app-account-balance">
+                  <span>账户可用余额</span>
+                  <strong id="app-account-balance">¥0.00</strong>
+                </div>
+              </div>
+              <div class="app-account-flags">
+                <span>支付能力：<strong id="app-account-capability">-</strong></span>
+                <span>账户状态：<strong id="app-account-state">-</strong></span>
+              </div>
+            </section>
+            <div class="app-orders-head">
+              <div>
+                <span class="section-kicker">采购订单</span>
+                <p>仅展示当前登录手机号通过闪回有品账户支付后生成的订单</p>
+              </div>
+              <span class="app-order-count" id="app-order-count">0 笔</span>
+            </div>
+            <div class="app-order-list" id="app-order-list"></div>
+            <p class="app-demo-note">合成脱敏演示数据 · 不连接真实账户、资金与采购系统</p>
+          </div>
+        </div>
+        <footer class="modal-footer app-orders-footer">
+          <span class="modal-footer-hint">支付成功后，对应采购订单会自动同步到当前登录手机号的闪回有品 App</span>
+          <div class="modal-footer-actions">
+            <button class="btn btn-primary" id="app-orders-close-btn" type="button">关闭</button>
           </div>
         </footer>
       </section>

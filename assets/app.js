@@ -83,9 +83,100 @@
   const SALESPEOPLE = ['销售员 A（演示）', '销售员 B（演示）'];
   const DEFAULT_OUTBOUND_PERSON = '出库员 A（演示）';
   const DEFAULT_ADDRESS = '演示路 88 号 A 座 101（合成地址）';
+  const FLASHBACK_ACCOUNTS = [
+    {
+      phone: '13800001001',
+      payable: true,
+      balance: 12888
+    },
+    {
+      phone: '13800001002',
+      payable: true,
+      balance: 500
+    },
+    {
+      phone: '13800001003',
+      payable: false,
+      balance: 3000
+    }
+  ];
 
   function getUnitAddress(unit) {
     return OUTBOUND_UNIT_ADDRESSES[unit] || null;
+  }
+
+  function getCurrentAccount() {
+    return FLASHBACK_ACCOUNTS.find((account) => account.phone === state.currentAccountPhone) || null;
+  }
+
+  function getAccountState(account) {
+    if (!account) {
+      return {
+        key: 'unbound',
+        label: '未绑定',
+        capability: '未绑定',
+        accountState: '无对应账户',
+        tone: 'error'
+      };
+    }
+    if (!account.payable) {
+      return {
+        key: 'unpayable',
+        label: '不支持支付',
+        capability: '不具备',
+        accountState: '暂不支持付款',
+        tone: 'error'
+      };
+    }
+    return {
+      key: 'payable',
+      label: '具备支付能力',
+      capability: '具备',
+      accountState: '正常',
+      tone: 'success'
+    };
+  }
+
+  function validateFlashbackPayment(account, amount) {
+    const payableAmount = Math.max(0, Number(amount) || 0);
+    if (!account) {
+      return {
+        ok: false,
+        code: 'unbound',
+        label: '未绑定',
+        tone: 'error',
+        message: '登录手机号未绑定闪回有品账户，无法使用闪回有品账户支付'
+      };
+    }
+    if (!account.payable) {
+      return {
+        ok: false,
+        code: 'unpayable',
+        label: '不支持支付',
+        tone: 'error',
+        message: '当前登录手机号对应的闪回有品账户不具备支付能力，不支持付款出库'
+      };
+    }
+    if (account.balance + 0.005 < payableAmount) {
+      return {
+        ok: false,
+        code: 'insufficient',
+        label: '余额不足',
+        tone: 'warning',
+        message: `闪回有品账户余额不足，当前可用余额 ${formatCurrency(
+          account.balance
+        )}，需支付 ${formatCurrency(payableAmount)}`
+      };
+    }
+    return {
+      ok: true,
+      code: 'ready',
+      label: '可支付',
+      tone: 'success',
+      message: `当前登录手机号对应的闪回有品账户具备支付能力且余额充足；确认后将支付 ${formatCurrency(
+        payableAmount
+      )} 并生成对应采购订单。`
+    };
   }
 
   function getOrderAddress(order) {
@@ -367,6 +458,8 @@
     route: 'fixed-price',
     inventory: initialInventory.map((item) => ({ ...item })),
     salesOrders: initialSalesOrders.map((order) => ({ ...order, inventoryIds: [...order.inventoryIds] })),
+    purchaseOrders: [],
+    currentAccountPhone: FLASHBACK_ACCOUNTS[0].phone,
     selectedIds: new Set(),
     highlightedOrderIds: new Set(),
     filters: {
@@ -390,7 +483,8 @@
     batchDismissed: false,
     batchSequence: 1,
     orderSequence: 1,
-    transactionSequence: 1
+    transactionSequence: 1,
+    purchaseSequence: 1
   };
 
   let activeModal = null;
@@ -400,6 +494,9 @@
   function cacheDom() {
     dom.headerTitle = document.getElementById('admin-header-title');
     dom.headerExportBtn = document.getElementById('header-export-btn');
+    dom.headerAppBtn = document.getElementById('header-app-btn');
+    dom.headerAppCount = document.getElementById('header-app-count');
+    dom.loginAccountSelect = document.getElementById('login-account-select');
     dom.breadcrumbGroup = document.getElementById('breadcrumb-group');
     dom.breadcrumbPage = document.getElementById('breadcrumb-page');
     dom.pageTitle = document.getElementById('page-title');
@@ -494,6 +591,43 @@
     return raw || '-';
   }
 
+  function getAccountOptionText(account) {
+    if (!account) return '';
+    if (!account.payable) return `${maskPhone(account.phone)} · 不支持支付`;
+    return `${maskPhone(account.phone)} · 余额 ${formatCurrency(account.balance)}`;
+  }
+
+  function getCurrentAccountPurchaseOrders() {
+    return state.purchaseOrders.filter(
+      (purchaseOrder) => purchaseOrder.accountPhone === state.currentAccountPhone
+    );
+  }
+
+  function renderAccountControls() {
+    if (!dom.loginAccountSelect) return;
+    dom.loginAccountSelect.innerHTML = FLASHBACK_ACCOUNTS.map(
+      (account) =>
+        `<option value="${escapeHtml(account.phone)}">${escapeHtml(
+          getAccountOptionText(account)
+        )}</option>`
+    ).join('');
+    dom.loginAccountSelect.value = state.currentAccountPhone;
+    const currentAccount = getCurrentAccount();
+    dom.loginAccountSelect.title = currentAccount
+      ? getAccountOptionText(currentAccount)
+      : '请选择登录手机号';
+
+    const orderCount = getCurrentAccountPurchaseOrders().length;
+    dom.headerAppCount.hidden = orderCount === 0;
+    dom.headerAppCount.textContent = String(orderCount);
+    dom.headerAppBtn.setAttribute(
+      'aria-label',
+      orderCount > 0
+        ? `打开闪回有品 App 查看当前账户 ${orderCount} 笔采购订单`
+        : '打开闪回有品 App 查看采购订单'
+    );
+  }
+
   function nextOrderNumber() {
     const sequence = String(state.orderSequence++).padStart(5, '0');
     return `YPSL20261228${sequence}`;
@@ -514,6 +648,11 @@
   function nextBatchId() {
     const sequence = String(state.batchSequence++).padStart(4, '0');
     return `PC20261228${sequence}`;
+  }
+
+  function nextPurchaseOrderNumber() {
+    const sequence = String(state.purchaseSequence++).padStart(5, '0');
+    return `CG20261228${sequence}`;
   }
 
   function findInventoryItem(id) {
@@ -572,7 +711,7 @@
     renderRoute();
   }
 
-  function showToast(message, type = 'info') {
+  function showToast(message, type = 'info', action = null) {
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
     const iconPath =
@@ -587,14 +726,29 @@
       <svg class="toast-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="${iconPath}" />
       </svg>
-      <span>${escapeHtml(message)}</span>
+      <span class="toast-copy">${escapeHtml(message)}</span>
+      ${
+        action
+          ? `<button class="toast-action" type="button">${escapeHtml(action.label)}</button>`
+          : ''
+      }
     `;
     dom.toastRegion.append(toast);
-    window.setTimeout(() => {
+    let removeTimer = null;
+    const dismiss = () => {
+      window.clearTimeout(removeTimer);
       toast.style.opacity = '0';
       toast.style.transform = 'translateY(4px)';
       window.setTimeout(() => toast.remove(), 170);
-    }, 3400);
+    };
+    removeTimer = window.setTimeout(dismiss, action ? 5200 : 3400);
+    if (action) {
+      toast.querySelector('.toast-action')?.addEventListener('click', () => {
+        window.clearTimeout(removeTimer);
+        toast.remove();
+        action.onClick();
+      });
+    }
   }
 
   function getFilteredInventory() {
@@ -1070,6 +1224,111 @@
     }
   }
 
+  function renderAppOrdersModal(dialog) {
+    if (!dialog) return;
+    const account = getCurrentAccount();
+    const accountState = getAccountState(account);
+    const purchaseOrders = getCurrentAccountPurchaseOrders();
+
+    const statusPill = dialog.querySelector('#app-account-status');
+    statusPill.textContent = accountState.label;
+    statusPill.className = `app-status-pill ${
+      accountState.tone === 'error'
+        ? 'is-error'
+        : accountState.tone === 'warning'
+          ? 'is-warning'
+          : ''
+    }`;
+
+    dialog.querySelector('#app-login-phone').textContent = maskPhone(state.currentAccountPhone);
+    dialog.querySelector('#app-account-balance').textContent = account
+      ? formatCurrency(account.balance)
+      : '¥0.00';
+    dialog.querySelector('#app-account-capability').textContent = accountState.capability;
+    dialog.querySelector('#app-account-state').textContent = accountState.accountState;
+    dialog.querySelector('#app-order-count').textContent = `${purchaseOrders.length} 笔`;
+
+    const list = dialog.querySelector('#app-order-list');
+    if (purchaseOrders.length === 0) {
+      list.innerHTML = `
+        <div class="app-orders-empty">
+          <span class="app-orders-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2v-17Z" />
+              <path d="M9 8h6M9 12h4" />
+            </svg>
+          </span>
+          <strong>暂无采购订单</strong>
+          <p>当前登录手机号 ${escapeHtml(
+            maskPhone(state.currentAccountPhone)
+          )} 暂无采购订单。使用闪回有品账户支付成功后，对应采购订单会显示在这里。</p>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = purchaseOrders
+      .map(
+        (purchaseOrder) => `
+          <article class="app-order-card" data-purchase-id="${escapeHtml(purchaseOrder.id)}">
+            <div class="app-order-head">
+              <div>
+                <span>采购订单号</span>
+                <strong>${escapeHtml(purchaseOrder.id)}</strong>
+              </div>
+              <span class="status-badge status-paid">${escapeHtml(purchaseOrder.status)}</span>
+            </div>
+            <div class="app-order-product">
+              <strong>${escapeHtml(purchaseOrder.brand)} ${escapeHtml(purchaseOrder.model)}</strong>
+              <span>IMEI ${escapeHtml(purchaseOrder.imei)}</span>
+            </div>
+            <dl class="app-order-details">
+              <div>
+                <dt>支付金额</dt>
+                <dd class="is-price">${formatCurrency(purchaseOrder.price)}</dd>
+              </div>
+              <div>
+                <dt>对应销售出库单</dt>
+                <dd>${escapeHtml(purchaseOrder.salesOrderId)}</dd>
+              </div>
+              <div>
+                <dt>支付方式</dt>
+                <dd>${escapeHtml(purchaseOrder.paymentMethod)}</dd>
+              </div>
+              <div>
+                <dt>交易流水号</dt>
+                <dd>${escapeHtml(purchaseOrder.transactionNo)}</dd>
+              </div>
+              <div>
+                <dt>支付账户</dt>
+                <dd>${escapeHtml(maskPhone(purchaseOrder.accountPhone))}</dd>
+              </div>
+              <div>
+                <dt>支付时间</dt>
+                <dd>${escapeHtml(purchaseOrder.paidAt)}</dd>
+              </div>
+              <div class="is-wide">
+                <dt>收货单位</dt>
+                <dd>${escapeHtml(purchaseOrder.unit)}</dd>
+              </div>
+              <div class="is-wide">
+                <dt>收货地址</dt>
+                <dd>${escapeHtml(purchaseOrder.address || '未填写具体地址')}</dd>
+              </div>
+            </dl>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  function openAppOrdersModal() {
+    const dialog = mountModal('app-orders-template');
+    if (!dialog) return;
+    renderAppOrdersModal(dialog);
+    dialog.querySelector('#app-orders-close-btn').addEventListener('click', () => closeModal());
+  }
+
   function openBatchSummaryModal() {
     const selectedItems = getSelectedInventoryItems();
     if (selectedItems.length === 0) {
@@ -1178,6 +1437,13 @@
         paymentMethod: '',
         batchId,
         inventoryIds: [item.id],
+        barcode: item.barcode,
+        brand: item.brand,
+        model: item.model,
+        imei: item.imei,
+        purchaseOrderNo: null,
+        accountPhone: null,
+        paidAt: null,
         province: unitAddress.province,
         city: unitAddress.city,
         district: unitAddress.district,
@@ -1291,6 +1557,88 @@
     return orders.reduce((sum, order) => sum + (Number(order.price) || 0), 0);
   }
 
+  function updatePaymentAccountPanel(
+    dialog,
+    { mode = 'pay', order = null, amount = 0, error = null } = {}
+  ) {
+    const note = dialog.querySelector('#payment-account-note');
+    const paymentSelect = dialog.querySelector('#outbound-payment-method');
+    if (!note || !paymentSelect) return;
+
+    if (!paymentSelect.value || paymentSelect.value !== '闪回有品账户') {
+      note.hidden = true;
+      note.classList.remove('is-warning', 'is-error');
+      return;
+    }
+
+    const statusEl = note.querySelector('#payment-account-status');
+    const phoneLabel = note.querySelector('#payment-account-phone-label');
+    const balanceLabel = note.querySelector('#payment-account-balance-label');
+    const neededLabel = note.querySelector('#payment-account-needed-label');
+    const phoneEl = note.querySelector('#payment-login-phone');
+    const balanceEl = note.querySelector('#payment-account-balance');
+    const neededEl = note.querySelector('#payment-account-needed');
+    const messageEl = note.querySelector('#payment-account-message');
+    const account = getCurrentAccount();
+
+    note.hidden = false;
+    note.classList.remove('is-warning', 'is-error');
+
+    if (mode === 'view' && order) {
+      const paidAccountPhone = order.accountPhone || '';
+      statusEl.textContent = '支付成功';
+      statusEl.className = 'account-state-badge';
+      phoneLabel.textContent = '支付账户';
+      balanceLabel.textContent = '支付金额';
+      neededLabel.textContent = '交易流水';
+      phoneEl.textContent = paidAccountPhone ? maskPhone(paidAccountPhone) : '-';
+      balanceEl.textContent = formatCurrency(order.price || 0);
+      neededEl.textContent = order.transactionNo || '-';
+      messageEl.textContent = order.purchaseOrderNo
+        ? `对应采购订单 ${order.purchaseOrderNo} 可在闪回有品 App 查看。`
+        : '该出库单已通过闪回有品账户完成支付。';
+      return;
+    }
+
+    const result = error || validateFlashbackPayment(account, amount);
+    const severity = error ? 'error' : result.tone;
+    phoneLabel.textContent = '登录手机号';
+    balanceLabel.textContent = '账户可用余额';
+    neededLabel.textContent = '本单需支付';
+    phoneEl.textContent = maskPhone(state.currentAccountPhone);
+    balanceEl.textContent = account ? formatCurrency(account.balance) : '-';
+    neededEl.textContent = formatCurrency(amount);
+    statusEl.textContent = result.label;
+    statusEl.className = 'account-state-badge';
+    note.classList.toggle('is-warning', severity === 'warning');
+    note.classList.toggle('is-error', severity === 'error');
+    note.dataset.accountState = result.code;
+    messageEl.textContent = result.message;
+  }
+
+  function showPaymentAccountError(dialog, result, amount) {
+    updatePaymentAccountPanel(dialog, {
+      mode: 'pay',
+      amount,
+      error: { ...result, tone: 'error' }
+    });
+    const paymentSelect = dialog.querySelector('#outbound-payment-method');
+    if (paymentSelect) {
+      paymentSelect.setAttribute('aria-invalid', 'true');
+      paymentSelect.focus();
+    }
+    showToast(result.message, 'error');
+    const note = dialog.querySelector('#payment-account-note');
+    if (note) {
+      note.setAttribute(
+        'aria-label',
+        `闪回有品账户校验失败：${maskPhone(
+          state.currentAccountPhone
+        )}，${result.message}`
+      );
+    }
+  }
+
   function openOutboundModal({ mode, orderIds = [], source = 'row', defaultPaymentMethod = '' }) {
     const orders = orderIds.map(findSalesOrder).filter(Boolean);
     if ((mode === 'pay' || mode === 'view') && orders.length === 0) {
@@ -1314,7 +1662,6 @@
     const productPickerWrap = dialog.querySelector('#manual-product-picker-wrap');
     const productPicker = dialog.querySelector('#manual-product-select');
     const productsCount = dialog.querySelector('#outbound-products-count');
-    const paymentNote = dialog.querySelector('#payment-account-note');
     const outboundUnitSelect = dialog.querySelector('#outbound-unit');
     const cancelConfirmBox = dialog.querySelector('#cancel-confirm-box');
     const cancelOrderBtn = dialog.querySelector('#outbound-cancel-order-btn');
@@ -1455,20 +1802,25 @@
       initialPayment = '';
     }
     paymentSelect.value = initialPayment;
-    paymentNote.hidden = paymentSelect.value !== '闪回有品账户';
 
+    let displayTotal = 0;
     if (mode === 'manual') {
       const selectedManualItem = activeModal.manualItemId
         ? findInventoryItem(activeModal.manualItemId)
         : null;
-      setOutboundTotal(dialog, selectedManualItem ? selectedManualItem.fixedPrice : 0);
+      displayTotal = selectedManualItem ? selectedManualItem.fixedPrice : 0;
     } else {
-      const displayTotal =
+      displayTotal =
         linkedItems.length > 0
           ? linkedItems.reduce((sum, item) => sum + item.fixedPrice, 0)
           : getOutboundProductsTotal(orders);
-      setOutboundTotal(dialog, displayTotal);
     }
+    setOutboundTotal(dialog, displayTotal);
+    updatePaymentAccountPanel(dialog, {
+      mode,
+      order: baseOrder,
+      amount: displayTotal
+    });
 
     if (mode === 'view') {
       cancelOrderBtn.hidden = true;
@@ -1477,7 +1829,7 @@
       viewCloseBtn.hidden = false;
       modeHint.textContent = `收款方式：${baseOrder.paymentMethod || '-'} · 交易流水：${
         baseOrder.transactionNo || '-'
-      }`;
+      }${baseOrder.purchaseOrderNo ? ` · 采购订单：${baseOrder.purchaseOrderNo}` : ''}`;
       dialog.querySelectorAll('[data-field], #outbound-number').forEach((field) => {
         field.disabled = true;
       });
@@ -1512,7 +1864,9 @@
         item ? [item] : [],
         '请选择一件可下单的一口价商品。'
       );
-      setOutboundTotal(dialog, item ? item.fixedPrice : 0);
+      const nextTotal = item ? item.fixedPrice : 0;
+      setOutboundTotal(dialog, nextTotal);
+      updatePaymentAccountPanel(dialog, { mode: 'manual', amount: nextTotal });
       clearFieldError(dialog, 'product');
     });
 
@@ -1548,7 +1902,20 @@
         if (selectedAddress) applyUnitAddressToForm(dialog, event.target.value);
       }
       if (event.target.id === 'outbound-payment-method') {
-        paymentNote.hidden = event.target.value !== '闪回有品账户';
+        paymentSelect.removeAttribute('aria-invalid');
+        const paymentAccountNote = dialog.querySelector('#payment-account-note');
+        if (paymentAccountNote) paymentAccountNote.removeAttribute('aria-label');
+        const currentItem =
+          mode === 'manual' && activeModal && activeModal.manualItemId
+            ? findInventoryItem(activeModal.manualItemId)
+            : null;
+        const currentAmount =
+          mode === 'manual' ? (currentItem ? currentItem.fixedPrice : 0) : displayTotal;
+        updatePaymentAccountPanel(dialog, {
+          mode: mode === 'view' ? 'view' : mode,
+          order: baseOrder,
+          amount: currentAmount
+        });
       }
     });
 
@@ -1596,8 +1963,9 @@
     payBtn.addEventListener('click', () => {
       const draft = validateOutboundForm(dialog, mode === 'manual');
       if (!draft) return;
+      let selectedItem = null;
       if (mode === 'manual') {
-        const selectedItem = activeModal.manualItemId
+        selectedItem = activeModal.manualItemId
           ? findInventoryItem(activeModal.manualItemId)
           : null;
         if (!selectedItem || selectedItem.locked) {
@@ -1606,31 +1974,81 @@
         }
       }
 
+      if (mode !== 'manual' && orders.some((order) => order.status !== '待付款')) {
+        showToast('部分出库单状态已变化，请重新打开付款弹窗', 'warning');
+        return;
+      }
+
+      const total =
+        mode === 'manual'
+          ? Number(selectedItem ? selectedItem.fixedPrice : 0)
+          : orders.reduce((sum, order) => sum + (Number(order.price) || 0), 0);
+      const isFlashbackPayment = draft.paymentMethod === '闪回有品账户';
+      if (isFlashbackPayment) {
+        const account = getCurrentAccount();
+        const accountCheck = validateFlashbackPayment(account, total);
+        if (!accountCheck.ok) {
+          showPaymentAccountError(dialog, accountCheck, total);
+          return;
+        }
+      }
+
       setModalBusy(dialog, true);
       window.setTimeout(() => {
+        let flashbackAccount = null;
+        if (isFlashbackPayment) {
+          flashbackAccount = getCurrentAccount();
+          const latestAccountCheck = validateFlashbackPayment(flashbackAccount, total);
+          if (!latestAccountCheck.ok) {
+            setModalBusy(dialog, false);
+            showPaymentAccountError(dialog, latestAccountCheck, total);
+            return;
+          }
+        }
+
         if (mode === 'manual') {
           const createdOrders = createManualOrders(draft, true);
           if (!createdOrders) {
             setModalBusy(dialog, false);
             return;
           }
+          if (flashbackAccount) {
+            flashbackAccount.balance =
+              Math.round((flashbackAccount.balance - total) * 100) / 100;
+            createPurchaseOrders(createdOrders, {
+              accountPhone: flashbackAccount.phone
+            });
+            renderAccountControls();
+          }
           closeModal({ restoreFocus: false, force: true });
           goToRoute('sales-report');
           showToast(
             `已通过${draft.paymentMethod}支付 ${formatCurrency(
               createdOrders[0].price
-            )}，出库单已生成`,
-            'success'
+            )}，出库单已生成${
+              flashbackAccount ? '，可在闪回有品 App 查看对应采购订单' : ''
+            }`,
+            'success',
+            flashbackAccount
+              ? { label: '查看采购订单', onClick: openAppOrdersModal }
+              : null
           );
           return;
         }
 
-        const total = orders.reduce((sum, order) => sum + order.price, 0);
+        if (orders.some((order) => order.status !== '待付款')) {
+          setModalBusy(dialog, false);
+          showToast('部分出库单状态已变化，请重新打开付款弹窗', 'warning');
+          return;
+        }
+        const paidAt = formatNow();
         orders.forEach((order) => {
           applyDraftToOrder(order, draft);
           order.status = '已出库';
           order.outboundPerson = DEFAULT_OUTBOUND_PERSON;
           order.transactionNo = nextTransactionNumber(draft.paymentMethod);
+          order.accountPhone = flashbackAccount ? flashbackAccount.phone : null;
+          order.paidAt = paidAt;
           order.inventoryIds.forEach((inventoryId) => {
             const item = findInventoryItem(inventoryId);
             if (!item) return;
@@ -1640,14 +2058,27 @@
             item.lockNote = '已出库';
           });
         });
+        if (flashbackAccount) {
+          flashbackAccount.balance =
+            Math.round((flashbackAccount.balance - total) * 100) / 100;
+          createPurchaseOrders(orders, {
+            accountPhone: flashbackAccount.phone
+          });
+          renderAccountControls();
+        }
         closeModal({ restoreFocus: false, force: true });
         renderSales();
         renderInventory();
         showToast(
           `已通过${draft.paymentMethod}支付 ${formatCurrency(total)}，${
             orders.length
-          } 张出库单已出库`,
-          'success'
+          } 张出库单已出库${
+            flashbackAccount ? '，可在闪回有品 App 查看对应采购订单' : ''
+          }`,
+          'success',
+          flashbackAccount
+            ? { label: '查看采购订单', onClick: openAppOrdersModal }
+            : null
         );
       }, 420);
     });
@@ -1801,6 +2232,13 @@
       paymentMethod: draft.paymentMethod,
       batchId: null,
       inventoryIds: [item.id],
+      barcode: item.barcode,
+      brand: item.brand,
+      model: item.model,
+      imei: item.imei,
+      purchaseOrderNo: null,
+      accountPhone: null,
+      paidAt: paid ? formatNow() : null,
       province: draft.province,
       city: draft.city,
       district: draft.district,
@@ -1815,6 +2253,48 @@
     renderInventory();
     renderSales();
     return [order];
+  }
+
+  function createPurchaseOrders(orders, accountContext = {}) {
+    const accountPhone = accountContext.accountPhone || state.currentAccountPhone;
+    if (!accountPhone) return [];
+
+    const created = [];
+    orders.forEach((order) => {
+      if (
+        !order ||
+        order.status !== '已出库' ||
+        order.paymentMethod !== '闪回有品账户' ||
+        order.purchaseOrderNo
+      ) {
+        return;
+      }
+      const inventoryItem =
+        order.inventoryIds.map(findInventoryItem).find(Boolean) || null;
+      const purchaseOrder = {
+        id: nextPurchaseOrderNumber(),
+        salesOrderId: order.id,
+        accountPhone,
+        brand: inventoryItem?.brand || order.brand || '一口价商品',
+        model: inventoryItem?.model || order.model || '-',
+        barcode: inventoryItem?.barcode || order.barcode || '-',
+        imei: inventoryItem?.imei || order.imei || '-',
+        unit: order.unit,
+        address: getOrderAddress(order),
+        price: Number(order.price) || 0,
+        transactionNo: order.transactionNo,
+        paidAt: order.paidAt || formatNow(),
+        paymentMethod: '闪回有品账户',
+        status: '采购成功'
+      };
+      order.purchaseOrderNo = purchaseOrder.id;
+      order.accountPhone = accountPhone;
+      created.push(purchaseOrder);
+    });
+    if (created.length > 0) {
+      state.purchaseOrders.unshift(...created);
+    }
+    return created;
   }
 
   function cancelOrders(orderIds) {
@@ -1976,6 +2456,14 @@
     dom.salesBatchPayBtn.addEventListener('click', openBatchPayFromBanner);
 
     dom.headerExportBtn.addEventListener('click', exportCurrentPage);
+    dom.headerAppBtn.addEventListener('click', openAppOrdersModal);
+    dom.loginAccountSelect.addEventListener('change', () => {
+      state.currentAccountPhone = dom.loginAccountSelect.value;
+      renderAccountControls();
+      if (activeModal && activeModal.templateId === 'app-orders-template') {
+        renderAppOrdersModal(activeModal.dialog);
+      }
+    });
 
     dom.modalRoot.addEventListener('click', (event) => {
       if (event.target.closest('[data-modal-close]') || event.target.matches('[data-modal-backdrop]')) {
@@ -2013,6 +2501,7 @@
     bindStaticEvents();
     setExpandButtonState(dom.inventoryExpandBtn, false);
     setExpandButtonState(dom.salesExpandBtn, false);
+    renderAccountControls();
     renderRoute();
   }
 
