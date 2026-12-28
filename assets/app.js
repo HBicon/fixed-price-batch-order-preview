@@ -29,11 +29,10 @@
       description: '销售商品明细不在本次原型范围内，当前保留菜单信息架构入口。'
     },
     'after-sales': {
-      title: '售后列表',
+      title: '售后工单',
       group: '销售管理',
-      subtitle: '售后列表页面占位。',
-      kind: 'placeholder',
-      description: '售后流程不在本次原型范围内，当前保留菜单信息架构入口。'
+      subtitle: '查看销售订单提交的售后申请与操作日志。',
+      kind: 'after-sales'
     },
     'inventory-report': {
       title: '库存报表',
@@ -363,6 +362,10 @@
       paymentMethod: '微信',
       batchId: null,
       inventoryIds: [],
+      barcode: 'CB2025112610831-445',
+      brand: 'OPPO',
+      model: 'OPPO Find X7',
+      imei: '869112040000011',
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
@@ -384,6 +387,10 @@
       paymentMethod: '支付宝',
       batchId: null,
       inventoryIds: [],
+      barcode: 'XM2025112044128-318',
+      brand: '小米',
+      model: '小米14 Pro',
+      imei: '869112040000012',
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
@@ -426,6 +433,10 @@
       paymentMethod: '微信',
       batchId: null,
       inventoryIds: [],
+      barcode: 'HW2025110193725-620',
+      brand: '华为',
+      model: '华为 Mate60 Pro',
+      imei: '869112040000013',
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
@@ -447,6 +458,10 @@
       paymentMethod: '支付宝',
       batchId: null,
       inventoryIds: [],
+      barcode: 'VI2025102578412-902',
+      brand: 'vivo',
+      model: 'vivo X100',
+      imei: '869112040000014',
       province: '广东省',
       city: '深圳市',
       district: '龙华区',
@@ -454,14 +469,88 @@
     }
   ];
 
+  const initialAfterSalesOrders = [
+    {
+      id: 'AS202612270001',
+      salesOrderId: 'YPSL2025112600005',
+      barcode: 'CB2025112610831-445',
+      brand: 'OPPO',
+      model: 'OPPO Find X7',
+      imei: '869112040000011',
+      customer: '零售客户（演示）',
+      phone: '13800000002',
+      unit: '有品-龙华大浪纷享城店',
+      status: '待检测审核',
+      source: '闪回有品售后',
+      afterSaleMethod: '退货退款',
+      afterSaleType: '质量问题',
+      reason: '屏幕偶发闪烁',
+      description: '开机后屏幕偶发闪烁，重启后仍会出现',
+      courierNo: 'SF13800000001',
+      submittedAt: '2026-12-27 14:20:00',
+      logs: [
+        {
+          time: '2026-12-27 14:20:00',
+          operator: '售后专员 A（演示）',
+          newStatus: '待检测审核',
+          oldStatus: '-',
+          remark: '您的售后申请已提交检测审核，快递单号：SF13800000001，24h内出结果',
+          reason: '屏幕偶发闪烁'
+        }
+      ]
+    },
+    {
+      id: 'AS202612250001',
+      salesOrderId: 'YPSL2025110100003',
+      barcode: 'HW2025110193725-620',
+      brand: '华为',
+      model: '华为 Mate60 Pro',
+      imei: '869112040000013',
+      customer: '零售客户（演示）',
+      phone: '13800000005',
+      unit: '有品-龙华大浪纷享城店',
+      status: '检测完成',
+      source: '闪回有品售后',
+      afterSaleMethod: '换货',
+      afterSaleType: '功能异常',
+      reason: '充电异常',
+      description: '插上充电器后偶发无法识别',
+      courierNo: 'YT13800000002',
+      submittedAt: '2026-12-25 10:35:18',
+      logs: [
+        {
+          time: '2026-12-25 10:35:18',
+          operator: '售后专员 A（演示）',
+          newStatus: '待检测审核',
+          oldStatus: '-',
+          remark: '您的售后申请已提交检测审核，快递单号：YT13800000002，24h内出结果',
+          reason: '充电异常'
+        },
+        {
+          time: '2026-12-25 18:05:42',
+          operator: '检测员 B（演示）',
+          newStatus: '检测完成',
+          oldStatus: '待检测审核',
+          remark: '检测确认充电接口异常，已进入换货处理（演示）',
+          reason: '充电异常'
+        }
+      ]
+    }
+  ];
+
   const state = {
     route: 'fixed-price',
     inventory: initialInventory.map((item) => ({ ...item })),
     salesOrders: initialSalesOrders.map((order) => ({ ...order, inventoryIds: [...order.inventoryIds] })),
+    afterSalesOrders: initialAfterSalesOrders.map((order) => ({
+      ...order,
+      logs: order.logs.map((log) => ({ ...log }))
+    })),
     purchaseOrders: [],
     currentAccountPhone: FLASHBACK_ACCOUNTS[0].phone,
     selectedIds: new Set(),
     highlightedOrderIds: new Set(),
+    highlightedAfterSalesIds: new Set(),
     filters: {
       inventory: {
         barcode: '',
@@ -484,7 +573,8 @@
     batchSequence: 1,
     orderSequence: 1,
     transactionSequence: 1,
-    purchaseSequence: 1
+    purchaseSequence: 1,
+    afterSalesSequence: 1
   };
 
   let activeModal = null;
@@ -503,6 +593,7 @@
     dom.pageSubtitle = document.getElementById('page-subtitle');
     dom.fixedPricePage = document.getElementById('fixed-price-page');
     dom.salesReportPage = document.getElementById('sales-report-page');
+    dom.afterSalesPage = document.getElementById('after-sales-page');
     dom.placeholderPage = document.getElementById('placeholder-page');
     dom.placeholderTitle = document.getElementById('placeholder-title');
     dom.placeholderDescription = document.getElementById('placeholder-description');
@@ -549,6 +640,10 @@
     dom.salesBatchPayBtn = document.getElementById('sales-batch-pay-btn');
     dom.salesTableBody = document.getElementById('sales-table-body');
     dom.salesTableSummary = document.getElementById('sales-table-summary');
+
+    dom.afterSalesTableBody = document.getElementById('after-sales-table-body');
+    dom.afterSalesTableSummary = document.getElementById('after-sales-table-summary');
+    dom.afterSalesTableFooter = document.getElementById('after-sales-table-footer');
 
     dom.modalRoot = document.getElementById('modal-root');
     dom.toastRegion = document.getElementById('toast-region');
@@ -655,12 +750,74 @@
     return `CG20261228${sequence}`;
   }
 
+  function nextAfterSalesNumber() {
+    const sequence = String(state.afterSalesSequence++).padStart(4, '0');
+    return `AS20261228${sequence}`;
+  }
+
   function findInventoryItem(id) {
     return state.inventory.find((item) => item.id === id) || null;
   }
 
   function findSalesOrder(id) {
     return state.salesOrders.find((order) => order.id === id) || null;
+  }
+
+  function findAfterSalesOrder(id) {
+    return state.afterSalesOrders.find((order) => order.id === id) || null;
+  }
+
+  function getOrderProductInfo(order) {
+    if (!order) {
+      return {
+        barcode: '-',
+        brand: '一口价商品',
+        model: '-',
+        imei: '-',
+        unit: '-',
+        price: 0
+      };
+    }
+    const linkedItem =
+      (Array.isArray(order.inventoryIds)
+        ? order.inventoryIds.map(findInventoryItem).find(Boolean)
+        : null) || null;
+    return {
+      barcode: linkedItem?.barcode || order.barcode || '-',
+      brand: linkedItem?.brand || order.brand || '一口价商品',
+      model: linkedItem?.model || order.model || '历史销售商品',
+      imei: linkedItem?.imei || order.imei || '-',
+      unit: order.unit || linkedItem?.unit || '-',
+      price:
+        Number(linkedItem?.fixedPrice ?? order.price) ||
+        Number(order.price) ||
+        0
+    };
+  }
+
+  function getOrderProductsForModal(order) {
+    if (!order) return [];
+    const linkedItems = (Array.isArray(order.inventoryIds) ? order.inventoryIds : [])
+      .map(findInventoryItem)
+      .filter(Boolean);
+    if (linkedItems.length > 0) return linkedItems;
+    if (!order.barcode && !order.brand && !order.model && !order.imei) return [];
+    const product = getOrderProductInfo(order);
+    return [
+      {
+        id: `order-product-${order.id}`,
+        barcode: product.barcode,
+        brand: product.brand,
+        model: product.model,
+        imei: product.imei,
+        unit: product.unit,
+        fixedPrice: product.price
+      }
+    ];
+  }
+
+  function isValidCourierNumber(value) {
+    return /^[A-Za-z0-9-]{6,30}$/.test(String(value || '').trim());
   }
 
   function getRouteFromHash() {
@@ -674,6 +831,7 @@
 
     dom.fixedPricePage.hidden = state.route !== 'fixed-price';
     dom.salesReportPage.hidden = state.route !== 'sales-report';
+    dom.afterSalesPage.hidden = state.route !== 'after-sales';
     dom.placeholderPage.hidden = route.kind !== 'placeholder';
 
     document.querySelectorAll('.nav-item[data-nav]').forEach((item) => {
@@ -700,6 +858,7 @@
 
     renderInventory();
     renderSales();
+    renderAfterSales();
   }
 
   function goToRoute(routeId) {
@@ -981,6 +1140,7 @@
           const highlighted = state.highlightedOrderIds.has(order.id);
           const displayQuantity = order.status === '撤销' ? 0 : order.quantity || 0;
           const displayPrice = order.status === '撤销' ? 0 : order.price || 0;
+          const canApplyAfterSales = order.status === '已出库';
           return `
             <tr data-sales-id="${escapeHtml(order.id)}" class="${highlighted ? 'is-new-row' : ''}">
               <td>${escapeHtml(order.customer)}</td>
@@ -1001,14 +1161,28 @@
                 order.remark || '-'
               )}</td>
               <td class="operation-cell">
-                <button
-                  class="link-btn"
-                  type="button"
-                  data-sales-action="${actionType}"
-                  data-id="${escapeHtml(order.id)}"
-                >
-                  ${actionLabel}
-                </button>
+                <div class="operation-actions">
+                  <button
+                    class="link-btn"
+                    type="button"
+                    data-sales-action="${actionType}"
+                    data-id="${escapeHtml(order.id)}"
+                  >
+                    ${actionLabel}
+                  </button>
+                  ${
+                    canApplyAfterSales
+                      ? `<button
+                          class="link-btn"
+                          type="button"
+                          data-sales-action="after-sales"
+                          data-id="${escapeHtml(order.id)}"
+                        >
+                          售后
+                        </button>`
+                      : ''
+                  }
+                </div>
               </td>
             </tr>
           `;
@@ -1053,6 +1227,79 @@
       payment: 'all'
     };
     renderSales();
+  }
+
+  function getAfterSalesStatusClass(status) {
+    if (status === '待检测审核') return 'status-pending';
+    if (status === '检测完成' || status === '已完成') return 'status-paid';
+    return 'status-canceled';
+  }
+
+  function renderAfterSales() {
+    if (!dom.afterSalesTableBody) return;
+    const orders = state.afterSalesOrders;
+    if (orders.length === 0) {
+      dom.afterSalesTableBody.innerHTML = `
+        <tr class="is-empty-row">
+          <td colspan="10">
+            <strong>暂无售后工单</strong><br />
+            请在销售报表中选择「已出库」订单并发起售后。
+          </td>
+        </tr>
+      `;
+    } else {
+      dom.afterSalesTableBody.innerHTML = orders
+        .map((order) => {
+          const highlighted = state.highlightedAfterSalesIds.has(order.id);
+          return `
+            <tr data-after-sales-id="${escapeHtml(order.id)}" class="${highlighted ? 'is-new-row' : ''}">
+              <td class="imei-cell">
+                ${escapeHtml(order.id)}
+                ${highlighted ? '<span class="status-new-tag">本次</span>' : ''}
+              </td>
+              <td class="barcode-cell">${escapeHtml(order.barcode || '-')}</td>
+              <td class="after-sales-model-cell">
+                <strong>${escapeHtml(order.brand || '一口价商品')}</strong>
+                <span>${escapeHtml(order.model || '-')}</span>
+              </td>
+              <td class="imei-cell">${escapeHtml(order.salesOrderId || '-')}</td>
+              <td>
+                <span class="status-badge ${getAfterSalesStatusClass(order.status)}">
+                  ${escapeHtml(order.status)}
+                </span>
+              </td>
+              <td>${escapeHtml(order.source || '-')}</td>
+              <td>${escapeHtml(order.afterSaleType || '-')}</td>
+              <td class="imei-cell courier-cell">${escapeHtml(order.courierNo || '-')}</td>
+              <td class="date-cell">${escapeHtml(order.submittedAt || '-')}</td>
+              <td class="operation-cell after-sales-operation-cell">
+                <div class="operation-actions">
+                  <button
+                    class="link-btn"
+                    type="button"
+                    data-after-sales-action="log"
+                    data-id="${escapeHtml(order.id)}"
+                  >
+                    日志
+                  </button>
+                  <button
+                    class="link-btn"
+                    type="button"
+                    data-after-sales-action="detail"
+                    data-id="${escapeHtml(order.id)}"
+                  >
+                    工单
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    dom.afterSalesTableSummary.textContent = `共 ${orders.length} 条工单`;
+    dom.afterSalesTableFooter.textContent = `共 ${orders.length} 条记录`;
   }
 
   function csvEscape(value) {
@@ -1149,9 +1396,50 @@
     showToast(`已导出 ${orders.length} 条出库单（合成数据）`, 'success');
   }
 
+  function exportAfterSales() {
+    const orders = state.afterSalesOrders;
+    const rows = [
+      [
+        '工单号',
+        '条码',
+        '品牌',
+        '机型',
+        'IMEI',
+        '关联出库单',
+        '状态',
+        '来源',
+        '售后方式',
+        '售后类型',
+        '售后原因',
+        '问题描述',
+        '快递单号',
+        '提交时间'
+      ],
+      ...orders.map((order) => [
+        order.id,
+        order.barcode || '-',
+        order.brand || '-',
+        order.model || '-',
+        order.imei || '-',
+        order.salesOrderId || '-',
+        order.status,
+        order.source || '-',
+        order.afterSaleMethod || '-',
+        order.afterSaleType || '-',
+        order.reason || '-',
+        order.description || '-',
+        order.courierNo || '-',
+        order.submittedAt || '-'
+      ])
+    ];
+    downloadCsv('售后工单-脱敏演示.csv', rows);
+    showToast(`已导出 ${orders.length} 条售后工单（合成数据）`, 'success');
+  }
+
   function exportCurrentPage() {
     if (state.route === 'fixed-price') exportInventory();
     else if (state.route === 'sales-report') exportSales();
+    else if (state.route === 'after-sales') exportAfterSales();
   }
 
   function saveFocusTrigger() {
@@ -1327,6 +1615,245 @@
     if (!dialog) return;
     renderAppOrdersModal(dialog);
     dialog.querySelector('#app-orders-close-btn').addEventListener('click', () => closeModal());
+  }
+
+  function setAfterSalesFieldError(dialog, field, message) {
+    const errorEl = dialog.querySelector(`[data-after-sales-error="${field}"]`);
+    if (errorEl) errorEl.textContent = message;
+    const input = dialog.querySelector(`[data-after-sales-field="${field}"]`);
+    if (input) input.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearAfterSalesFieldError(dialog, field) {
+    const errorEl = dialog.querySelector(`[data-after-sales-error="${field}"]`);
+    if (errorEl) errorEl.textContent = '';
+    const input = dialog.querySelector(`[data-after-sales-field="${field}"]`);
+    if (input) input.removeAttribute('aria-invalid');
+  }
+
+  function readAfterSalesForm(dialog) {
+    const getValue = (field) => {
+      const input = dialog.querySelector(`[data-after-sales-field="${field}"]`);
+      return input ? String(input.value || '').trim() : '';
+    };
+    return {
+      type: getValue('type'),
+      reason: getValue('reason'),
+      description: getValue('description'),
+      courierNo: getValue('courierNo')
+    };
+  }
+
+  function openAfterSalesModal(orderId) {
+    const order = findSalesOrder(orderId);
+    if (!order || order.status !== '已出库') {
+      showToast('仅已出库订单可发起售后', 'warning');
+      return;
+    }
+
+    const dialog = mountModal('after-sales-modal-template', { orderId });
+    if (!dialog) return;
+    const product = getOrderProductInfo(order);
+    const modalNote = dialog.querySelector('#after-sales-modal-note');
+    const barcodeInput = dialog.querySelector('#after-sales-barcode');
+    const uploadLabel = dialog.querySelector('#after-sales-upload-label');
+    const form = dialog.querySelector('#after-sales-form');
+
+    modalNote.textContent = `关联出库单 ${order.id} · 收货单位：${order.unit || '-'}`;
+    dialog.querySelector('#after-sales-product-barcode').textContent = product.barcode;
+    dialog.querySelector('#after-sales-product-model').textContent =
+      `${product.brand} · ${product.model}`;
+    dialog.querySelector('#after-sales-product-imei').textContent = product.imei;
+    dialog.querySelector('#after-sales-order-id').textContent = order.id;
+    dialog.querySelector('#after-sales-order-amount').textContent = formatCurrency(
+      product.price
+    );
+    barcodeInput.value = product.barcode;
+
+    const resetAfterSalesForm = () => {
+      ['type', 'reason', 'description', 'courierNo'].forEach((field) => {
+        const input = dialog.querySelector(`[data-after-sales-field="${field}"]`);
+        if (input) input.value = '';
+        clearAfterSalesFieldError(dialog, field);
+      });
+      uploadLabel.textContent = 'Upload';
+      const typeSelect = dialog.querySelector('#after-sales-type');
+      if (typeSelect) typeSelect.focus();
+    };
+
+    dialog.querySelector('#after-sales-reset-btn').addEventListener('click', resetAfterSalesForm);
+    dialog.querySelector('#after-sales-upload-btn').addEventListener('click', () => {
+      uploadLabel.textContent = '已选择 1 项（演示）';
+      showToast('售后凭证上传为静态演示，不保存真实文件', 'info');
+    });
+
+    form.addEventListener('input', (event) => {
+      const field = event.target.closest('[data-after-sales-field]');
+      if (field) clearAfterSalesFieldError(dialog, field.dataset.afterSalesField);
+    });
+    form.addEventListener('change', (event) => {
+      const field = event.target.closest('[data-after-sales-field]');
+      if (field) clearAfterSalesFieldError(dialog, field.dataset.afterSalesField);
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const draft = readAfterSalesForm(dialog);
+      const errors = {};
+      if (!draft.type) errors.type = '请选择售后类型';
+      if (!draft.reason) errors.reason = '请选择售后原因';
+      if (!draft.description) errors.description = '请输入问题描述';
+      if (!draft.courierNo) {
+        errors.courierNo = '请输入快递单号';
+      } else if (!isValidCourierNumber(draft.courierNo)) {
+        errors.courierNo = '请输入 6-30 位字母、数字或短横线组成的快递单号';
+      }
+
+      const fieldOrder = ['type', 'reason', 'description', 'courierNo'];
+      fieldOrder.forEach((field) => {
+        if (errors[field]) setAfterSalesFieldError(dialog, field, errors[field]);
+        else clearAfterSalesFieldError(dialog, field);
+      });
+
+      const firstInvalid = fieldOrder.find((field) => errors[field]);
+      if (firstInvalid) {
+        const input = dialog.querySelector(`[data-after-sales-field="${firstInvalid}"]`);
+        if (input) input.focus();
+        showToast('请补全或修正售后信息', 'warning');
+        return;
+      }
+
+      const id = nextAfterSalesNumber();
+      const submittedAt = formatNow();
+      const workOrder = {
+        id,
+        salesOrderId: order.id,
+        barcode: product.barcode,
+        brand: product.brand,
+        model: product.model,
+        imei: product.imei,
+        customer: order.customer,
+        phone: order.phone,
+        unit: order.unit,
+        status: '待检测审核',
+        source: '闪回有品售后',
+        afterSaleMethod: draft.type,
+        afterSaleType: draft.reason,
+        reason: draft.description,
+        description: draft.description,
+        courierNo: draft.courierNo,
+        submittedAt,
+        logs: [
+          {
+            time: submittedAt,
+            operator: '售后专员 A（演示）',
+            newStatus: '待检测审核',
+            oldStatus: '-',
+            remark: `您的售后申请已提交检测审核，快递单号：${draft.courierNo}，24h内出结果`,
+            reason: draft.description
+          }
+        ]
+      };
+      state.afterSalesOrders.unshift(workOrder);
+      state.highlightedAfterSalesIds.add(id);
+      closeModal({ restoreFocus: false, force: true });
+      goToRoute('after-sales');
+      showToast(`售后工单 ${id} 已提交，快递单号已记录到操作日志`, 'success', {
+        label: '查看日志',
+        onClick: () => openAfterSalesLogModal(id)
+      });
+    });
+  }
+
+  function openAfterSalesLogModal(orderId) {
+    const workOrder = findAfterSalesOrder(orderId);
+    if (!workOrder) {
+      showToast('未找到对应售后工单', 'error');
+      return;
+    }
+    const dialog = mountModal('after-sales-log-template', { afterSalesId: orderId });
+    if (!dialog) return;
+    const logs = Array.isArray(workOrder.logs) ? workOrder.logs : [];
+
+    dialog.querySelector('#after-sales-log-context').textContent =
+      `工单 ${workOrder.id} · 条码 ${workOrder.barcode || '-'} · 关联出库单 ${
+        workOrder.salesOrderId || '-'
+      }`;
+    dialog.querySelector('#after-sales-log-hint').textContent = `共 ${logs.length} 条操作记录`;
+    const body = dialog.querySelector('#after-sales-log-body');
+    if (logs.length === 0) {
+      body.innerHTML = `
+        <tr class="is-empty-row">
+          <td colspan="6">暂无操作日志</td>
+        </tr>
+      `;
+    } else {
+      body.innerHTML = logs
+        .map(
+          (log) => `
+            <tr>
+              <td class="date-cell">${escapeHtml(log.time || '-')}</td>
+              <td>${escapeHtml(log.operator || '-')}</td>
+              <td>${escapeHtml(log.newStatus || '-')}</td>
+              <td>${escapeHtml(log.oldStatus || '-')}</td>
+              <td class="cell-wrap after-sales-log-remark">${escapeHtml(log.remark || '-')}</td>
+              <td class="cell-wrap">${escapeHtml(log.reason || '-')}</td>
+            </tr>
+          `
+        )
+        .join('');
+    }
+    dialog.querySelector('#after-sales-log-close-btn').addEventListener('click', () => closeModal());
+  }
+
+  function openAfterSalesDetailModal(orderId) {
+    const workOrder = findAfterSalesOrder(orderId);
+    if (!workOrder) {
+      showToast('未找到对应售后工单', 'error');
+      return;
+    }
+    const dialog = mountModal('after-sales-detail-template', { afterSalesId: orderId });
+    if (!dialog) return;
+    const status = dialog.querySelector('#after-sales-detail-status');
+    status.textContent = workOrder.status;
+    status.className = `status-badge ${getAfterSalesStatusClass(workOrder.status)}`;
+    dialog.querySelector('#after-sales-detail-context').textContent =
+      `工单 ${workOrder.id} · 提交时间 ${workOrder.submittedAt || '-'}`;
+
+    const fields = [
+      ['条码', workOrder.barcode || '-'],
+      ['品牌 / 机型', `${workOrder.brand || '一口价商品'} · ${workOrder.model || '-'}`],
+      ['IMEI', workOrder.imei || '-'],
+      ['关联出库单', workOrder.salesOrderId || '-'],
+      ['售后方式', workOrder.afterSaleMethod || '-'],
+      ['售后类型', workOrder.afterSaleType || '-'],
+      ['快递单号', workOrder.courierNo || '-'],
+      ['来源', workOrder.source || '-'],
+      ['售后原因', workOrder.reason || '-'],
+      ['问题描述', workOrder.description || '-']
+    ];
+    dialog.querySelector('#after-sales-detail-body').innerHTML = fields
+      .map(
+        ([label, value], index) => `
+          <div class="${index >= 8 ? 'is-wide' : ''}">
+            <span>${escapeHtml(label)}</span>
+            <strong>${escapeHtml(value)}</strong>
+          </div>
+        `
+      )
+      .join('');
+    dialog.querySelector('#after-sales-detail-close-btn').addEventListener('click', () => closeModal());
+  }
+
+  function handleAfterSalesTableClick(event) {
+    const button = event.target.closest('[data-after-sales-action]');
+    if (!button) return;
+    const orderId = button.dataset.id;
+    if (button.dataset.afterSalesAction === 'log') {
+      openAfterSalesLogModal(orderId);
+    } else {
+      openAfterSalesDetailModal(orderId);
+    }
   }
 
   function openBatchSummaryModal() {
@@ -1526,16 +2053,17 @@
     target.classList.toggle('is-empty', !addressText);
   }
 
-  function renderOutboundProductItems(dialog, items, emptyText) {
+  function renderOutboundProductItems(dialog, items, emptyText, options = {}) {
     const container = dialog.querySelector('#outbound-products');
     if (!items.length) {
       container.innerHTML = `<div class="modal-tip">${escapeHtml(emptyText)}</div>`;
       return;
     }
+    const afterSalesOrder = options.afterSalesOrder || null;
     container.innerHTML = items
       .map(
         (item) => `
-          <div class="outbound-product-row">
+          <div class="outbound-product-row ${afterSalesOrder ? 'has-action' : ''}">
             <div class="outbound-product-main">
               <strong>${escapeHtml(item.brand)} · ${escapeHtml(item.model)}</strong>
               <span>${escapeHtml(item.barcode)}</span>
@@ -1543,6 +2071,17 @@
             <span class="outbound-product-imei">IMEI ${escapeHtml(item.imei)}</span>
             <span class="outbound-product-unit">${escapeHtml(item.unit)}</span>
             <span class="outbound-product-price">${formatCurrency(item.fixedPrice)}</span>
+            ${
+              afterSalesOrder
+                ? `<button
+                    class="link-btn outbound-product-action"
+                    type="button"
+                    data-after-sales-order-id="${escapeHtml(afterSalesOrder.id)}"
+                  >
+                    售后
+                  </button>`
+                : ''
+            }
           </div>
         `
       )
@@ -1705,10 +2244,10 @@
       }
     }
 
-    const linkedItems = orders
-      .flatMap((order) => order.inventoryIds)
-      .map(findInventoryItem)
-      .filter(Boolean);
+    const linkedItems =
+      mode === 'manual'
+        ? []
+        : orders.flatMap((order) => getOrderProductsForModal(order));
 
     if (mode === 'manual') {
       const availableItems = state.inventory.filter((item) => !item.locked);
@@ -1744,10 +2283,21 @@
         mode === 'view' && !isBatch
           ? '1 件商品'
           : `共 ${linkedItems.length} 件商品`;
-      renderOutboundProductItems(dialog, linkedItems, '');
+      renderOutboundProductItems(dialog, linkedItems, '', {
+        afterSalesOrder:
+          mode === 'view' && baseOrder && baseOrder.status === '已出库' ? baseOrder : null
+      });
     } else {
       productSection.hidden = true;
     }
+
+    dialog.querySelector('#outbound-products').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-after-sales-order-id]');
+      if (!button) return;
+      const targetOrderId = button.dataset.afterSalesOrderId;
+      closeModal({ restoreFocus: false, force: true });
+      window.requestAnimationFrame(() => openAfterSalesModal(targetOrderId));
+    });
 
     const sourceOrder =
       baseOrder ||
@@ -2367,6 +2917,8 @@
         source: 'row',
         defaultPaymentMethod: '闪回有品账户'
       });
+    } else if (button.dataset.salesAction === 'after-sales') {
+      openAfterSalesModal(orderId);
     } else {
       openOutboundModal({ mode: 'view', orderIds: [orderId] });
     }
@@ -2448,6 +3000,7 @@
       showToast('销售报表已刷新', 'info');
     });
     dom.salesTableBody.addEventListener('click', handleSalesTableClick);
+    dom.afterSalesTableBody.addEventListener('click', handleAfterSalesTableClick);
     dom.salesBatchDismissBtn.addEventListener('click', () => {
       state.batchDismissed = true;
       renderSales();
