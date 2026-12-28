@@ -337,7 +337,10 @@
         barcode: '',
         brand: 'all',
         unit: 'all',
+        model: '',
+        grade2c: 'all',
         grade: 'all',
+        storage: 'all',
         lock: 'all'
       },
       sales: {
@@ -374,6 +377,9 @@
     dom.inventoryBarcode = document.getElementById('inventory-barcode-filter');
     dom.inventoryBrand = document.getElementById('inventory-brand-filter');
     dom.inventoryUnit = document.getElementById('inventory-unit-filter');
+    dom.inventoryModel = document.getElementById('inventory-model-filter');
+    dom.inventoryGrade2c = document.getElementById('inventory-grade2c-filter');
+    dom.inventoryStorage = document.getElementById('inventory-storage-filter');
     dom.inventoryResetBtn = document.getElementById('inventory-reset-btn');
     dom.inventoryQueryBtn = document.getElementById('inventory-query-btn');
     dom.inventoryExpandBtn = document.getElementById('inventory-expand-btn');
@@ -559,11 +565,15 @@
   function getFilteredInventory() {
     const filters = state.filters.inventory;
     const keyword = filters.barcode.trim().toLowerCase();
+    const modelKeyword = filters.model.trim().toLowerCase();
     return state.inventory.filter((item) => {
       if (keyword && !item.barcode.toLowerCase().includes(keyword)) return false;
       if (filters.brand !== 'all' && item.brand !== filters.brand) return false;
       if (filters.unit !== 'all' && item.unit !== filters.unit) return false;
+      if (modelKeyword && !item.model.toLowerCase().includes(modelKeyword)) return false;
+      if (filters.grade2c !== 'all' && item.grade2c !== filters.grade2c) return false;
       if (filters.grade !== 'all' && item.grade !== filters.grade) return false;
+      if (filters.storage !== 'all' && item.storage !== filters.storage) return false;
       if (filters.lock === 'no' && item.locked) return false;
       if (filters.lock === 'yes' && !item.locked) return false;
       return true;
@@ -605,7 +615,7 @@
         <tr class="is-empty-row">
           <td colspan="14">
             <strong>没有符合条件的一口价商品</strong><br />
-            请调整条码、品牌、单位或库存状态后重新查询。
+            请调整机型、检测等级、存储容量或库存状态后重新查询。
           </td>
         </tr>
       `;
@@ -696,7 +706,10 @@
       barcode: dom.inventoryBarcode.value.trim(),
       brand: dom.inventoryBrand.value,
       unit: dom.inventoryUnit.value,
+      model: dom.inventoryModel.value.trim(),
+      grade2c: dom.inventoryGrade2c.value,
       grade: dom.inventoryGrade.value,
+      storage: dom.inventoryStorage.value,
       lock: dom.inventoryLock.value
     };
     renderInventory();
@@ -706,13 +719,19 @@
     dom.inventoryBarcode.value = '';
     dom.inventoryBrand.value = 'all';
     dom.inventoryUnit.value = 'all';
+    dom.inventoryModel.value = '';
+    dom.inventoryGrade2c.value = 'all';
     dom.inventoryGrade.value = 'all';
+    dom.inventoryStorage.value = 'all';
     dom.inventoryLock.value = 'all';
     state.filters.inventory = {
       barcode: '',
       brand: 'all',
       unit: 'all',
+      model: '',
+      grade2c: 'all',
       grade: 'all',
+      storage: 'all',
       lock: 'all'
     };
     renderInventory();
@@ -1800,6 +1819,12 @@
       toggleExpand(dom.inventoryExpandBtn, dom.inventoryExtraFilters)
     );
     dom.inventoryBarcode.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        applyInventoryFilters();
+      }
+    });
+    dom.inventoryModel.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') {
         event.preventDefault();
         applyInventoryFilters();

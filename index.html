@@ -258,11 +258,38 @@
               </div>
               <div class="filter-extra" id="inventory-extra-filters" hidden>
                 <label class="filter-field">
+                  <span class="filter-label">机型</span>
+                  <input
+                    id="inventory-model-filter"
+                    type="text"
+                    placeholder="请输入机型"
+                    autocomplete="off"
+                  />
+                </label>
+                <label class="filter-field">
+                  <span class="filter-label">2C检测等级</span>
+                  <select id="inventory-grade2c-filter">
+                    <option value="all">全部2C等级</option>
+                    <option value="不合格">不合格</option>
+                    <option value="-">无（-）</option>
+                  </select>
+                </label>
+                <label class="filter-field">
                   <span class="filter-label">检测级别</span>
                   <select id="inventory-grade-filter">
                     <option value="all">全部级别</option>
                     <option value="B1">B1</option>
                     <option value="B2">B2</option>
+                  </select>
+                </label>
+                <label class="filter-field">
+                  <span class="filter-label">存储容量</span>
+                  <select id="inventory-storage-filter">
+                    <option value="all">全部容量</option>
+                    <option value="8G+128G">8G+128G</option>
+                    <option value="8G+256G">8G+256G</option>
+                    <option value="16G+512G">16G+512G</option>
+                    <option value="-">无（-）</option>
                   </select>
                 </label>
                 <label class="filter-field">
