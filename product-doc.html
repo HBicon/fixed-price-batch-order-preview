@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="一口价批量下单与销售出库产品文档评审稿，覆盖批量下单、销售出库、闪回有品账户支付、App 采购订单、售后工单与操作日志。"
+    />
+    <title>一口价批量下单与销售出库｜产品文档</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/product-doc.css" />
+    <script defer src="./assets/product-doc.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到产品文档正文</a>
+
+    <header class="doc-topbar">
+      <div class="doc-topbar-inner">
+        <a class="doc-brand" href="./product-doc.html" aria-label="闪回有品产品文档首页">
+          <span class="doc-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.8a9.2 9.2 0 1 0 9.2 9.2A9.2 9.2 0 0 0 12 2.8Z"
+                fill="#12a88a"
+              />
+              <path
+                d="M13.7 5.7 8.1 12.4h3.2l-.9 5.8 5.5-6.8h-3.1l.9-5.7Z"
+                fill="#fff"
+              />
+            </svg>
+          </span>
+          <span class="doc-brand-copy">
+            <strong>闪回有品</strong>
+            <span class="doc-brand-sub">产品文档评审</span>
+          </span>
+        </a>
+
+        <nav class="doc-mode-nav" aria-label="评审站一级导航">
+          <a class="doc-mode-link" href="./index.html">功能交互</a>
+          <a class="doc-mode-link" href="./product-doc.html" aria-current="page">产品文档</a>
+        </nav>
+
+        <div class="doc-header-actions">
+          <a class="doc-action-btn" href="./docs/%E4%BA%A7%E5%93%81%E6%96%87%E6%A1%A3.md">Markdown</a>
+          <button class="doc-action-btn" id="doc-copy-btn" type="button">复制链接</button>
+          <button class="doc-action-btn" id="doc-print-btn" type="button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7V3.5h10V7M5 14H3.5V8.5h13V14H15" />
+              <path d="M5 12h10v4.5H5z" />
+            </svg>
+            打印
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="doc-shell">
+      <aside class="doc-aside" aria-label="文档目录">
+        <div class="doc-toc-card">
+          <div class="doc-toc-head">
+            <strong>文档目录</strong>
+            <span class="doc-toc-version">v1.1</span>
+          </div>
+          <ul class="doc-toc-list"><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-01">01 概述与目标</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-01-1">1.1 方案概述</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-01-2">1.2 关键结论</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-01-3">1.3 目标</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-02">02 业务范围与前置条件</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-02-1">2.1 本期范围</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-02-2">2.2 前置条件</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-02-3">2.3 入口命中规则</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-02-4">2.4 统一处理说明</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-03">03 角色与职责</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-03-1">3.1 角色职责</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-03-2">3.2 角色边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-04">04 业务流程</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-04-1">4.1 一口价批量下单与付款主流程</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-04-2">4.2 售后主流程</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-04-3">4.3 关键分支</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-04-4">4.4 状态流转</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-05">05 多端功能与交互说明</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-1">5.1 后台管理端 · 一口价</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-2">5.2 后台管理端 · 批量下单确认弹窗</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-3">5.3 后台管理端 · 销售报表与出库单弹窗</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-4">5.4 后台管理端 · 闪回有品账户支付与 App 采购订单</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-5">5.5 后台管理端 · 已出库订单售后弹窗</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-6">5.6 后台管理端 · 售后工单</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-7">5.7 跨端边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-06">06 后端能力与状态</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-06-1">6.1 内部服务能力</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-06-2">6.2 状态分离</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-06-3">6.3 正式后端必须保证的边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-07">07 留证、审核与判定</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-07-1">7.1 判定目标</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-07-2">7.2 自动校验顺序</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-07-3">7.3 判定表</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-07-4">7.4 留证与防绕过边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-08">08 后台管理与统一纳管</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-08-1">8.1 菜单与页面</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-08-2">8.2 售后工单列表与统一纳管规则</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-08-3">8.3 后台操作与状态一致性</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-09">09 范围、权限与配置</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-09-1">9.1 原型权限边界</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-09-2">9.2 配置项</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-09-3">9.3 生效与存量处理</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-10">10 异常与过程管控</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-10-1">10.1 异常处理</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-10-2">10.2 过程管控</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-10-3">10.3 待确认参数</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-11">11 权限、审计与责任</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-11-1">11.1 权限原则</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-11-2">11.2 身份与账户校验</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-11-3">11.3 审计留痕</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-11-4">11.4 数据脱敏与责任边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-12">12 验收标准、待确认项与版本记录</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-12-1">12.1 验收标准</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-12-2">12.2 待评审确认项</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-12-3">12.3 版本记录</a></li></ul>
+        </div>
+        <div class="doc-aside-meta">
+          <dl>
+            <dt>需求编号</dt><dd>REQ-20261228-003</dd>
+            <dt>文档状态</dt><dd>评审稿 v1.1</dd>
+            <dt>更新时间</dt><dd>2026-12-28</dd>
+            <dt>数据属性</dt><dd>合成脱敏</dd>
+          </dl>
+        </div>
+      </aside>
+
+      <main class="doc-content" id="main-content">
+        <section class="doc-cover" aria-labelledby="doc-title">
+  <div class="doc-cover-head">
+    <div class="doc-cover-badges">
+      <span class="doc-pill doc-pill-primary">产品文档 / 方案评审稿</span>
+      <span class="doc-pill doc-pill-green">评审稿 v1.1</span>
+      <span class="doc-pill doc-pill-muted">非授权演示 / 合成脱敏</span>
+    </div>
+    <h1 class="doc-title" id="doc-title">一口价批量下单与销售出库｜产品文档</h1>
+    <p class="doc-summary">面向后台销售与出库运营人员，在不离开一口价库存列表的前提下完成商品筛选、批量勾选、收货单位确认、按商品生成销售出库单和付款出库；选择「闪回有品账户」付款时，系统校验登录手机号对应账户的绑定状态、支付能力和可用余额，支付成功后生成交易流水与采购订单，并在闪回有品 App 预览中按登录手机号隔离展示。已出库订单可发起售后并录入快递单号，系统生成售后工单，在后台「售后工单」菜单中查看工单详情、快递单号和六列操作日志。</p>
+  </div>
+  <div class="doc-cover-meta">
+    <div class="doc-meta-item"><span>需求编号</span><strong>REQ-20261228-003</strong></div>
+    <div class="doc-meta-item"><span>更新时间</span><strong>2026-12-28</strong></div>
+    <div class="doc-meta-item"><span>操作方式</span><strong>后台管理端（一口价 / 销售报表 / 售后工单）+ 闪回有品 App 采购订单预览</strong></div>
+  </div>
+  <div class="doc-cover-links">
+    <a class="doc-cta doc-cta-primary" href="https://hbicon.github.io/fixed-price-batch-order-preview/" target="_blank" rel="noopener noreferrer">进入交互原型</a>
+    <a class="doc-cta doc-cta-secondary" href="./docs/%E4%BA%A7%E5%93%81%E6%96%87%E6%A1%A3.md">Markdown 源稿</a>
+  </div>
+</section>
+        <div class="doc-intro-notes"><p class="doc-intro-note"><span class="fact-tag fact-confirmed">【已确认事实】</span>本文事实来源为用户当前需求、已发布静态评审原型及其前端交互实现。原型中的所有商品、客户、电话、IMEI、地址、账户余额、交易流水、采购订单、售后工单和操作日志均为合成脱敏演示数据。</p><p class="doc-intro-note"><span class="fact-tag fact-pending">【待确认】</span>本文中的“原型规则”用于界定当前评审交互，不代表正式生产规则。涉及资金、库存并发、权限、审计、售后流转和文件存储的正式口径，须在研发接入前完成业务确认。</p></div>
+        <details class="doc-mobile-toc">
+          <summary>展开文档目录</summary>
+          <ul class="doc-toc-list"><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-01">01 概述与目标</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-01-1">1.1 方案概述</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-01-2">1.2 关键结论</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-01-3">1.3 目标</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-02">02 业务范围与前置条件</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-02-1">2.1 本期范围</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-02-2">2.2 前置条件</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-02-3">2.3 入口命中规则</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-02-4">2.4 统一处理说明</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-03">03 角色与职责</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-03-1">3.1 角色职责</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-03-2">3.2 角色边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-04">04 业务流程</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-04-1">4.1 一口价批量下单与付款主流程</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-04-2">4.2 售后主流程</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-04-3">4.3 关键分支</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-04-4">4.4 状态流转</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-05">05 多端功能与交互说明</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-1">5.1 后台管理端 · 一口价</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-2">5.2 后台管理端 · 批量下单确认弹窗</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-3">5.3 后台管理端 · 销售报表与出库单弹窗</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-4">5.4 后台管理端 · 闪回有品账户支付与 App 采购订单</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-5">5.5 后台管理端 · 已出库订单售后弹窗</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-6">5.6 后台管理端 · 售后工单</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-05-7">5.7 跨端边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-06">06 后端能力与状态</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-06-1">6.1 内部服务能力</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-06-2">6.2 状态分离</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-06-3">6.3 正式后端必须保证的边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-07">07 留证、审核与判定</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-07-1">7.1 判定目标</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-07-2">7.2 自动校验顺序</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-07-3">7.3 判定表</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-07-4">7.4 留证与防绕过边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-08">08 后台管理与统一纳管</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-08-1">8.1 菜单与页面</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-08-2">8.2 售后工单列表与统一纳管规则</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-08-3">8.3 后台操作与状态一致性</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-09">09 范围、权限与配置</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-09-1">9.1 原型权限边界</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-09-2">9.2 配置项</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-09-3">9.3 生效与存量处理</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-10">10 异常与过程管控</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-10-1">10.1 异常处理</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-10-2">10.2 过程管控</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-10-3">10.3 待确认参数</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-11">11 权限、审计与责任</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-11-1">11.1 权限原则</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-11-2">11.2 身份与账户校验</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-11-3">11.3 审计留痕</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-11-4">11.4 数据脱敏与责任边界</a></li><li class="doc-toc-item"><a class="doc-toc-link" href="#chapter-12">12 验收标准、待确认项与版本记录</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-12-1">12.1 验收标准</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-12-2">12.2 待评审确认项</a></li><li class="doc-toc-item"><a class="doc-toc-link is-sub" href="#sub-12-3">12.3 版本记录</a></li></ul>
+        </details>
+        <article class="doc-article">
+          <section class="chapter-card" id="chapter-01"><div class="chapter-heading"><span class="chapter-index">01</span><h2>概述与目标</h2></div>
+<h3 id="sub-01-1">1.1 方案概述</h3>
+<p>本方案覆盖从一口价库存选择到销售出库、闪回有品账户支付、App 采购订单查看、已出库订单售后及售后工单日志的完整演示闭环。</p>
+<p>主流程为：运营人员在「库存管理 → 一口价」筛选商品并勾选可售库存 → 点击「批量下单」核对选中明细与合计一口价并选择「收货单位」 → 点击「去付款」后按每件商品生成 1 张待付款销售出库单并锁定对应库存 → 在付款弹窗选择收款方式完成付款 → 选择「闪回有品账户」时先校验账户绑定、支付能力与余额 → 支付成功后订单变为「已出库」并生成交易流水；使用闪回有品账户支付时，按出库单一对一生成采购订单，并在 App 预览中查看 → 已出库订单可从销售报表或订单详情发起售后 → 录入快递单号并提交后生成「待检测审核」售后工单，快递单号写入操作日志「备注」。</p>
+<h3 id="sub-01-2">1.2 关键结论</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>关键维度</th><th>核心结论</th><th>补充说明</th></tr></thead><tbody><tr><td>涉及端</td><td>后台管理端 + 闪回有品 App 预览</td><td>App 预览当前以弹窗形式展示，不连接真实 App</td></tr><tr><td>入口与触发控制</td><td>一口价列表批量勾选；销售报表已出库订单发起售后；顶栏切换登录手机号并打开 App 预览</td><td>未选择商品时不能批量下单；未选择收货单位时不能生成出库单；非已出库订单不提供售后入口</td></tr><tr><td>完成判定</td><td>付款后销售出库单状态变为「已出库」；闪回有品账户支付成功生成采购订单；售后提交成功生成工单并写入操作日志</td><td>支付失败、账户不支持、余额不足或参数校验失败时不得进入成功状态</td></tr><tr><td>核心边界</td><td>当前为静态评审原型，不连接真实库存、销售、支付、账户、采购、售后或文件系统</td><td>刷新页面后恢复初始合成演示数据</td></tr></tbody></table></div>
+<h3 id="sub-01-3">1.3 目标</h3>
+<ol><li>降低从一口价库存到销售出库单的操作成本，支持一次选择多件商品并核对合计一口价。</li><li>明确「收货单位」与具体地址的展示关系，保证批量确认、销售报表、详情和导出文案一致。</li><li>将闪回有品账户支付前置校验做成明确、可观察的失败分支，避免不支持或余额不足的账户进入付款出库结果。</li><li>让已出库订单的售后快递单号可录入、可追溯，并统一沉淀到售后工单和操作日志。</li></ol>
+</section>
+<section class="chapter-card" id="chapter-02"><div class="chapter-heading"><span class="chapter-index">02</span><h2>业务范围与前置条件</h2></div>
+<h3 id="sub-02-1">2.1 本期范围</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>本期包含</th><th>本期不包含</th></tr></thead><tbody><tr><td>一口价列表筛选、复选框、操作列、批量下单入口</td><td>真实库存同步、库存批次与门店库存功能</td></tr><tr><td>批量下单确认弹窗、收货单位与具体地址展示</td><td>收货单位主数据维护与地址编辑</td></tr><tr><td>按商品生成待付款销售出库单、库存锁定与撤销解锁</td><td>真实销售订单审批、开票、履约与财务结算</td></tr><tr><td>销售报表筛选、查看、新建、付款出库与导出</td><td>销售明细、库存报表等占位菜单的完整功能</td></tr><tr><td>微信、支付宝、闪回有品账户三种收款方式</td><td>微信、支付宝真实支付网关接入</td></tr><tr><td>闪回有品账户绑定、支付能力与余额校验及失败反馈</td><td>真实账户系统、资金清算与余额对账</td></tr><tr><td>闪回有品 App 采购订单预览与按登录手机号隔离</td><td>真实 App 页面、消息推送与采购履约</td></tr><tr><td>已出库订单售后、快递单号录入、售后工单与操作日志</td><td>售后检测执行、退款/换货履约、凭证文件持久化</td></tr></tbody></table></div>
+<h3 id="sub-02-2">2.2 前置条件</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>顺序</th><th>节点</th><th>判定与后续动作</th></tr></thead><tbody><tr><td>1</td><td>进入后台</td><td>原型不模拟登录鉴权，默认具备全部演示操作；正式权限由服务端校验<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>2</td><td>可售一口价库存</td><td>商品未锁定才可勾选；已锁定商品不可勾选、不可重复下单</td></tr><tr><td>3</td><td>选择商品</td><td>至少选择 1 件商品后启用「批量下单」</td></tr><tr><td>4</td><td>确认收货单位</td><td>必须选择「收货单位」；选择后展示对应具体地址</td></tr><tr><td>5</td><td>生成待付款出库单</td><td>按每件商品生成 1 张待付款出库单，并锁定对应一口价库存</td></tr><tr><td>6</td><td>付款前校验</td><td>先检查出库单仍为「待付款」；选择闪回有品账户时再校验账户绑定、支付能力和余额</td></tr><tr><td>7</td><td>售后前置条件</td><td>仅「已出库」订单开放售后入口；待付款与撤销订单不开放</td></tr><tr><td>8</td><td>提交售后</td><td>售后类型、售后原因、问题描述、快递单号均通过校验后生成工单</td></tr></tbody></table></div>
+<h3 id="sub-02-3">2.3 入口命中规则</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>入口</th><th>前置条件</th><th>未满足时的行为</th></tr></thead><tbody><tr><td>一口价行复选框与「选择」操作</td><td>商品未锁定</td><td>锁定商品复选框禁用，操作列显示「已锁定 / 待付款 / 已下单」且不可点击</td></tr><tr><td>「批量下单」</td><td>至少选择 1 件可下单商品</td><td>按钮禁用；直接调用时提示“请先勾选可下单的一口价商品”</td></tr><tr><td>批量确认「去付款」</td><td>已选择收货单位且商品仍可用</td><td>未选择时阻止并聚焦收货单位；商品已被占用时移除该商品并提示重新选择</td></tr><tr><td>销售报表「去付款」</td><td>出库单状态为「待付款」</td><td>仅待付款行展示「去付款」；非待付款行展示「查看」</td></tr><tr><td>闪回有品账户付款</td><td>登录手机号已绑定账户、具备支付能力、余额充足</td><td>阻止支付并提示具体原因，不扣减余额，订单保持待付款，库存保持锁定</td></tr><tr><td>销售报表「售后」</td><td>出库单状态为「已出库」</td><td>待付款和撤销订单不显示入口</td></tr><tr><td>已出库订单详情中的「售后」</td><td>订单状态为「已出库」</td><td>仅已出库订单的详情商品行显示入口</td></tr></tbody></table></div>
+<h3 id="sub-02-4">2.4 统一处理说明</h3>
+<ul><li>条件不满足时，当前操作必须被阻止，不得生成订单、扣减余额或生成成功流水。</li><li>未完成付款的批量订单保留在销售报表中，运营人员可通过「继续付款」或行内「去付款」恢复处理。</li><li>待付款订单可撤销；撤销后对应库存解锁，订单状态变为「撤销」，数量与销售价格显示为 0。</li><li>所有原型提示、导出与演示记录均基于合成数据，不能作为真实业务结果。</li></ul>
+</section>
+<section class="chapter-card" id="chapter-03"><div class="chapter-heading"><span class="chapter-index">03</span><h2>角色与职责</h2></div>
+<h3 id="sub-03-1">3.1 角色职责</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>角色 / 端</th><th>主要职责</th><th>关键动作</th></tr></thead><tbody><tr><td>后台销售 / 出库运营</td><td>从一口价库存选择商品，生成并处理销售出库单</td><td>筛选商品、勾选库存、确认收货单位、创建待付款单、付款出库、撤销待付款单、导出</td></tr><tr><td>后台售后提交人员</td><td>对已出库订单发起售后，补充商品问题与退换货快递信息</td><td>打开售后弹窗、选择售后类型与原因、填写问题描述与快递单号、提交售后</td></tr><tr><td>闪回有品 App 用户 / 账户主体</td><td>使用闪回有品账户付款，并查看对应采购订单</td><td>提供可支付账户、扣减账户余额、在 App 预览查看采购订单</td></tr><tr><td>库存服务</td><td>维护一口价库存可售状态与锁定状态</td><td>校验未锁定、锁库存、撤销后释放、出库后保持锁定</td></tr><tr><td>销售出库服务</td><td>生成和推进销售出库单状态</td><td>按商品建单、保存收货信息、校验状态、生成交易流水与出库人</td></tr><tr><td>支付与账户服务</td><td>校验账户资格、处理余额扣减和交易流水</td><td>查询绑定关系、支付能力、可用余额，返回成功或明确失败原因</td></tr><tr><td>采购订单服务</td><td>将闪回有品账户支付成功的出库单转为采购订单</td><td>按出库单一对一生成采购订单，关联账户、商品、金额、收货信息与交易流水</td></tr><tr><td>售后工单服务</td><td>接收售后申请并维护工单、状态和日志</td><td>校验快递单号、生成工单、记录初始状态与备注、支持日志和工单详情查询</td></tr><tr><td>检测 / 售后审核角色</td><td>查看工单并在后续推进检测、换货、退款等处理</td><td>原型仅展示「待检测审核」「检测完成」示例状态，正式操作和权限<span class="fact-tag fact-pending">【待确认】</span></td></tr></tbody></table></div>
+<h3 id="sub-03-2">3.2 角色边界</h3>
+<ul><li><span class="fact-tag fact-confirmed">【已确认事实】</span>原型中所有演示动作由同一后台操作人触发；顶栏可切换合成登录手机号，用于模拟不同账户主体。</li><li><span class="fact-tag fact-confirmed">【已确认事实】</span>闪回有品 App 预览只负责展示当前登录手机号的账户信息和采购订单，不负责发起销售出库、付款或售后。</li><li><span class="fact-tag fact-confirmed">【已确认事实】</span>后台「售后工单」只负责展示由销售订单提交产生的工单、详情与操作日志；原型不提供检测审核操作按钮。</li><li><span class="fact-tag fact-pending">【待确认】</span>正式系统中的销售、仓储、财务、售后、检测审核角色划分和审批边界需由业务方确认；系统判定不能替代人工责任。</li></ul>
+</section>
+<section class="chapter-card" id="chapter-04"><div class="chapter-heading"><span class="chapter-index">04</span><h2>业务流程</h2></div>
+<h3 id="sub-04-1">4.1 一口价批量下单与付款主流程</h3>
+<ol><li>运营人员进入「库存管理 → 一口价」，通过条码、品牌、单位或展开筛选条件定位商品。</li><li>勾选可下单商品，确认已选件数和合计一口价；库存锁定商品不参与选择。</li><li>点击「批量下单」打开确认弹窗，核对条码、品牌 / 机型、IMEI、单位、一口价、订单数量和合计一口价。</li><li>选择「收货单位」，系统展示对应具体地址；未选择时不能点击「去付款」继续。</li><li>点击「去付款」后，系统按每件商品生成 1 张待付款销售出库单，锁定对应库存，并进入付款弹窗。</li><li>选择收款方式并确认订单与收货信息。若选择「闪回有品账户」，执行账户绑定、支付能力与余额校验。</li><li>支付成功后，出库单变为「已出库」，生成交易流水；若使用闪回有品账户支付，同时按出库单一对一生成采购订单。</li><li>运营人员可在「闪回有品 App」预览中查看当前登录手机号对应的采购订单，或继续发起售后。</li></ol>
+<h3 id="sub-04-2">4.2 售后主流程</h3>
+<ol><li>运营人员在「销售管理 → 销售报表」找到状态为「已出库」的订单，点击行内「售后」，或在订单详情商品行点击「售后」。</li><li>售后弹窗回填只读条码和售后商品摘要；操作人选择售后类型、售后原因，填写问题描述和快递单号。</li><li>可选地点击售后凭证上传占位按钮；原型仅展示已选择状态，不保存真实文件。</li><li>提交时系统依次校验售后类型、售后原因、问题描述和快递单号；快递单号须为 6–30 位字母、数字或短横线。</li><li>校验通过后生成「待检测审核」售后工单，工单置顶高亮并自动进入「销售管理 → 售后工单」。</li><li>操作日志新增一条记录，固定写入「操作时间、操作人、新状态、旧状态、备注、原因」；快递单号写入「备注」。</li><li>操作人可从成功提示的「查看日志」或工单行内「日志」打开操作日志，从行内「工单」查看工单详情。</li></ol>
+<h3 id="sub-04-3">4.3 关键分支</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>场景</th><th>判定</th><th>结果</th></tr></thead><tbody><tr><td>批量下单取消</td><td>点击确认弹窗「取消」或关闭</td><td>不创建出库单，不锁定库存，保留原选择</td></tr><tr><td>未选择收货单位</td><td>点击「去付款」</td><td>阻止提交，提示「请选择收货单位」并聚焦选择框</td></tr><tr><td>待付款订单撤销</td><td>确认撤销</td><td>状态变为「撤销」，数量与价格归零，对应一口价库存解锁</td></tr><tr><td>已出库订单撤销</td><td>无撤销入口</td><td>不允许在原型中撤销已出库订单</td></tr><tr><td>闪回有品账户不具备支付能力</td><td>校验失败</td><td>提示具体原因，不扣余额，出库单保持待付款，库存保持锁定</td></tr><tr><td>闪回有品账户余额不足</td><td>校验失败</td><td>提示当前余额与应付金额，不扣余额，出库单保持待付款，库存保持锁定</td></tr><tr><td>闪回有品账户校验通过</td><td>校验成功</td><td>扣减模拟余额，生成 <code>SF</code> 前缀交易流水；每张出库单生成 1 张 <code>CG</code> 前缀采购订单</td></tr><tr><td>非已出库订单发起售后</td><td>前置校验失败</td><td>不提供售后入口；直接调用时提示仅已出库订单可发起售后</td></tr><tr><td>快递单号为空或格式错误</td><td>售后校验失败</td><td>阻止提交，在输入框附近显示错误原因并聚焦首个错误项</td></tr><tr><td>售后提交成功</td><td>全部必填校验通过</td><td>生成售后工单，状态为待检测审核，快递单号写入操作日志备注</td></tr></tbody></table></div>
+<h3 id="sub-04-4">4.4 状态流转</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>对象</th><th>原型状态与流转</th></tr></thead><tbody><tr><td>一口价库存</td><td>未锁定 / 可下单 → 已锁定（生成待付款出库单）→ 已下单 / 已出库（付款后保持锁定）；待付款出库单撤销后恢复未锁定</td></tr><tr><td>销售出库单</td><td>待付款 → 已出库；待付款 → 撤销</td></tr><tr><td>支付结果</td><td>未支付 → 校验失败（保持未支付）/ 校验通过并完成支付</td></tr><tr><td>采购订单</td><td>闪回有品账户支付成功后生成「采购成功」采购订单；非闪回有品账户支付不生成采购订单</td></tr><tr><td>售后工单</td><td>提交售后 → 待检测审核；原型内置示例还展示「检测完成」；完整状态流转和终态处理<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>操作日志</td><td>售后提交时追加一条初始日志；后续状态变更可继续追加记录，正式写入与不可变规则<span class="fact-tag fact-pending">【待确认】</span></td></tr></tbody></table></div>
+</section>
+<section class="chapter-card" id="chapter-05"><div class="chapter-heading"><span class="chapter-index">05</span><h2>多端功能与交互说明</h2></div>
+<h3 id="sub-05-1">5.1 后台管理端 · 一口价</h3>
+<p><strong>入口</strong>：<code>库存管理 → 一口价</code></p>
+<p><strong>本端目标</strong>：筛选并批量选择可售一口价商品，发起批量下单。</p>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>区域</th><th>内容与规则</th></tr></thead><tbody><tr><td>主筛选区</td><td>条码、品牌、单位；点击「查询」应用筛选，点击「重置」清空全部筛选</td></tr><tr><td>展开筛选区</td><td>机型（模糊匹配）、2C检测等级、检测级别、库存锁定</td></tr><tr><td>已剔除项</td><td>不提供存储容量筛选；表格和 CSV 导出仍保留「存储容量」字段</td></tr><tr><td>列表工具栏</td><td>「批量下单」、导出、刷新；未选商品时批量下单禁用</td></tr><tr><td>选择提示条</td><td>展示已选件数、合计一口价，并提供「清空选择」</td></tr><tr><td>表头复选框</td><td>仅选择当前筛选结果中的可下单商品；部分选择显示半选状态</td></tr><tr><td>行内选择</td><td>可下单商品提供「选择 / 取消选择」；锁定商品不可勾选且操作列不可用</td></tr></tbody></table></div>
+<p><strong>列表字段</strong>：复选框、条码、品牌、机型、一口价、检测详情、IMEI、单位、2C检测等级、检测级别、存储容量、库存锁定、入库日期、操作。</p>
+<p><strong>交互反馈</strong>：</p>
+<ul><li>选中行高亮，选择条与批量下单按钮数量同步更新。</li><li>无匹配商品时展示空状态，并提示调整机型、检测等级或库存锁定筛选条件。</li><li>导出当前筛选结果为 CSV，包含存储容量字段。</li><li>刷新列表仅重新渲染演示状态，不连接后端。</li></ul>
+<h3 id="sub-05-2">5.2 后台管理端 · 批量下单确认弹窗</h3>
+<p><strong>触发</strong>：在「一口价」选择至少 1 件可下单商品后点击「批量下单」。</p>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>元素</th><th>展示与规则</th></tr></thead><tbody><tr><td>弹窗标题与说明</td><td>「批量下单确认」；展示已选商品件数和将生成的出库单张数</td></tr><tr><td>选中明细</td><td>条码、品牌 / 机型、IMEI、单位、一口价</td></tr><tr><td>汇总信息</td><td>订单数量、合计一口价</td></tr><tr><td>收货单位</td><td>必填下拉；选项沿用原「出库单位」取值，文案统一为「收货单位」</td></tr><tr><td>具体地址</td><td>选择收货单位后展示该单位对应的完整地址</td></tr><tr><td>底部按钮</td><td>「取消」「去付款」</td></tr></tbody></table></div>
+<p><strong>规则与边界</strong>：</p>
+<ul><li><span class="fact-tag fact-confirmed">【已确认事实】</span>点击「取消」关闭弹窗，不创建订单、不改变库存。</li><li><span class="fact-tag fact-confirmed">【已确认事实】</span>点击「去付款」后按每件商品生成 1 张待付款出库单，并锁定对应库存；数量与选中商品数一致。</li><li><span class="fact-tag fact-confirmed">【已确认事实】</span>选择「收货单位」后，地址写入本批每张销售出库单和付款弹窗。</li><li><span class="fact-tag fact-pending">【待确认】</span>“一件商品一张出库单”与正式库存锁定事务方式需研发和业务共同确认（关联 Q-01、Q-02）。</li></ul>
+<h3 id="sub-05-3">5.3 后台管理端 · 销售报表与出库单弹窗</h3>
+<p><strong>入口</strong>：<code>销售管理 → 销售报表</code></p>
+<p><strong>本端目标</strong>：查看批量下单结果，继续付款、查看详情、撤销待付款单或新建出库单。</p>
+<p><strong>筛选项</strong>：出库单号、收货单位；展开筛选包含出库单状态、收款方式。</p>
+<p><strong>列表字段</strong>：客户名称、电话（脱敏）、出库单号、收货单位（含具体地址）、数量、出库单状态、销售价格、交易流水号、创建日期、销售人、出库人、备注、操作。</p>
+<p><strong>行内操作</strong>：</p>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>订单状态</th><th>可用操作</th><th>说明</th></tr></thead><tbody><tr><td>待付款</td><td>去付款、查看</td><td>「去付款」打开付款弹窗；「查看」只读查看订单信息</td></tr><tr><td>已出库</td><td>查看、售后</td><td>查看详情时商品行可继续进入售后</td></tr><tr><td>撤销</td><td>查看</td><td>不可付款、不可发起售后</td></tr></tbody></table></div>
+<p><strong>新建 / 付款弹窗字段</strong>：</p>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>字段</th><th>必填</th><th>规则与反馈</th></tr></thead><tbody><tr><td>出库单号</td><td>是（只读）</td><td>新建时展示待生成编号；批量付款时展示首张单号及总张数</td></tr><tr><td>关联商品</td><td>按场景</td><td>手工新建可选 1 件未锁定一口价商品；批量付款展示本批全部商品</td></tr><tr><td>收货单位</td><td>是</td><td>下拉展示原出库单位值，切换时联动省、市、区和详细地址</td></tr><tr><td>具体地址</td><td>只读展示</td><td>选择收货单位后展示完整地址</td></tr><tr><td>总价</td><td>只读</td><td>按关联商品一口价汇总</td></tr><tr><td>客户 / 电话</td><td>是</td><td>电话须为 11 位有效手机号</td></tr><tr><td>省 / 市 / 区 / 详细地址</td><td>是</td><td>省市区联动；详细地址至少 5 个字符</td></tr><tr><td>收款方式</td><td>是</td><td>微信、支付宝、闪回有品账户</td></tr><tr><td>销售人员</td><td>是</td><td>从演示销售人员中选择</td></tr><tr><td>备注</td><td>否</td><td>最多 80 个字符</td></tr></tbody></table></div>
+<p><strong>操作结果</strong>：</p>
+<ul><li>「创建订单」生成 1 张待付款出库单，并锁定对应一口价库存。</li><li>「付款出库」完成支付后更新状态为「已出库」、生成交易流水并记录出库人。</li><li>待付款订单可执行「撤销订单」；二次确认后数量与价格归零、库存解锁，撤销不可恢复。</li><li>销售报表导出包含收货地址，手机号做脱敏处理。</li></ul>
+<h3 id="sub-05-4">5.4 后台管理端 · 闪回有品账户支付与 App 采购订单</h3>
+<p><strong>登录账户切换</strong>：顶栏提供合成登录手机号选择器，用于模拟账户能力与余额。</p>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>合成手机号</th><th>支付能力</th><th class="is-numeric">初始模拟余额</th><th>演示用途</th></tr></thead><tbody><tr><td><code>13800001001</code></td><td>具备支付能力</td><td class="is-numeric">¥12,888.00</td><td>支付成功、余额扣减与采购订单生成</td></tr><tr><td><code>13800001002</code></td><td>具备支付能力</td><td class="is-numeric">¥500.00</td><td>余额不足失败分支</td></tr><tr><td><code>13800001003</code></td><td>不具备支付能力</td><td class="is-numeric">¥3,000.00</td><td>账户不支持支付失败分支</td></tr></tbody></table></div>
+<p><strong>选择「闪回有品账户」时的校验顺序</strong>：</p>
+<ol><li>登录手机号是否绑定闪回有品账户。</li><li>对应账户是否具备支付能力。</li><li>账户可用余额是否不低于本次应付金额。</li></ol>
+<p><strong>失败时行为</strong>：</p>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>判定</th><th>提示方向</th><th>数据与状态影响</th></tr></thead><tbody><tr><td>未绑定账户</td><td>提示登录手机号未绑定闪回有品账户，无法支付</td><td>不扣余额、不生成流水、不生成采购订单；订单保持待付款、库存保持锁定</td></tr><tr><td>不具备支付能力</td><td>提示当前账户不具备支付能力，不支持付款出库</td><td>同上</td></tr><tr><td>余额不足</td><td>提示当前可用余额与本次应付金额</td><td>同上</td></tr></tbody></table></div>
+<p><strong>支付成功时行为</strong>：</p>
+<ul><li>扣减当前登录账户的模拟余额，生成 <code>SF</code> 前缀交易流水。</li><li>按每张出库单一对一生成 <code>CG</code> 前缀采购订单。</li><li>采购订单关联登录手机号、销售出库单号、商品、IMEI、金额、收货单位与具体地址、交易流水与支付时间。</li><li>支付成功提示提供「查看采购订单」入口。</li></ul>
+<p><strong>闪回有品 App 预览</strong>：</p>
+<ul><li>入口：顶栏「闪回有品 App」按钮；按钮展示当前登录手机号的采购订单数量。</li><li>账户区：展示当前登录手机号、支付能力、账户状态与可用余额。</li><li>订单区：展示当前手机号对应采购订单的采购订单号、关联出库单、商品与 IMEI、支付金额、支付方式、交易流水号、支付账户、支付时间、收货单位与具体地址。</li><li>隔离规则：切换登录手机号后仅展示该手机号对应采购订单；无订单时展示空状态。</li><li><span class="fact-tag fact-pending">【待确认】</span>原型未提供可直接切换的“未绑定账户”演示手机号；校验逻辑已保留该分支，正式接入时须提供真实未绑定账户测试样本（关联 Q-05）。</li></ul>
+<h3 id="sub-05-5">5.5 后台管理端 · 已出库订单售后弹窗</h3>
+<p><strong>入口</strong>：销售报表已出库订单行内「售后」；或已出库订单详情商品行「售后」。</p>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>区域</th><th>内容与规则</th></tr></thead><tbody><tr><td>商品摘要</td><td>只读展示条码、品牌 / 机型、IMEI、关联出库单、金额</td></tr><tr><td>条码</td><td>只读输入框，回填当前商品条码</td></tr><tr><td>售后类型</td><td>必填：退货退款、换货、维修检测、其他</td></tr><tr><td>售后原因</td><td>必填：质量问题、外观破损、功能异常、与描述不符、其他</td></tr><tr><td>问题描述</td><td>必填，最多 100 个字符</td></tr><tr><td>快递单号</td><td>必填，6–30 位字母、数字或短横线；提交后写入操作日志「备注」</td></tr><tr><td>售后凭证</td><td>上传占位，点击后提示「已选择 1 项（演示）」；不保存真实文件</td></tr><tr><td>操作按钮</td><td>「重置」「提交」</td></tr></tbody></table></div>
+<p><strong>交互规则</strong>：</p>
+<ul><li>「重置」清空售后类型、售后原因、问题描述、快递单号和错误提示，保留只读条码。</li><li>提交时校验全部必填项；为空或格式错误时阻止提交、展示字段错误并聚焦首个错误项。</li><li>提交成功后生成售后工单，自动进入「销售管理 → 售后工单」，新工单置顶高亮。</li></ul>
+<h3 id="sub-05-6">5.6 后台管理端 · 售后工单</h3>
+<p><strong>入口</strong>：<code>销售管理 → 售后工单</code>（替代原「售后列表」占位菜单）。</p>
+<p><strong>工单列表字段</strong>：工单号、条码、机型、关联出库单、状态、来源、售后类型、快递单号、提交时间、操作。</p>
+<p><strong>操作列</strong>：</p>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>操作</th><th>打开内容</th><th>关键展示</th></tr></thead><tbody><tr><td>日志</td><td>操作日志弹窗</td><td>固定六列：操作时间、操作人、新状态、旧状态、备注、原因</td></tr><tr><td>工单</td><td>售后工单详情弹窗</td><td>工单号、状态、条码、品牌 / 机型、IMEI、关联出库单、售后方式、售后类型、快递单号、来源、售后原因、问题描述</td></tr></tbody></table></div>
+<p><strong>提交售后自动写入的日志</strong>：</p>
+<ul><li>新状态：<code>待检测审核</code></li><li>旧状态：<code>-</code></li><li>备注：<code>您的售后申请已提交检测审核，快递单号：{快递单号}，24h内出结果</code></li><li>原因：用户在售后弹窗填写的问题描述</li></ul>
+<p><strong>导出</strong>：当前页面导出售后工单 CSV，包含条码、品牌、机型、IMEI、关联出库单、状态、来源、售后方式、售后类型、售后原因、问题描述、快递单号和提交时间。</p>
+<h3 id="sub-05-7">5.7 跨端边界</h3>
+<ol><li>后台管理端负责发起批量下单、付款出库、撤销待付款、交易操作和售后申请。</li><li>闪回有品 App 预览只负责展示当前登录手机号对应的采购订单与账户信息，不能代后台创建或修改销售订单。</li><li>正式后端负责库存锁定、账户资格校验、余额扣减、交易流水、采购订单生成、售后工单、快递单号校验和审计记录。</li><li>原型中的前端校验只用于评审演示；正式系统不接受仅依赖前端隐藏或校验的安全结论。</li></ol>
+</section>
+<section class="chapter-card" id="chapter-06"><div class="chapter-heading"><span class="chapter-index">06</span><h2>后端能力与状态</h2></div>
+<h3 id="sub-06-1">6.1 内部服务能力</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>内部服务</th><th>核心规则</th><th>输出 / 边界</th></tr></thead><tbody><tr><td>一口价库存服务</td><td>校验商品是否未锁定；生成待付款单时锁库存；撤销待付款单时解锁；付款后保持锁定</td><td>输出库存可用状态、锁定说明与关联出库单；原型以内存状态模拟</td></tr><tr><td>收货单位与地址服务</td><td>按收货单位返回省、市、区和完整地址；取值沿用原出库单位</td><td>供批量确认、销售报表、订单信息与导出使用；正式主数据来源<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>销售出库服务</td><td>按选中商品生成待付款出库单；保存客户、收货单位、地址、价格、收款方式与销售人</td><td>输出出库单号、状态、数量、金额与交易流水；付款前必须再次校验订单仍为待付款</td></tr><tr><td>闪回有品账户服务</td><td>按登录手机号查询账户绑定状态、支付能力与可用余额</td><td>返回可支付或明确失败原因；余额不足、无支付能力或未绑定时不得扣款</td></tr><tr><td>支付流水服务</td><td>校验通过后扣减余额并生成交易流水</td><td>原型中闪回有品账户使用 <code>SF</code> 前缀，支付宝/微信使用演示流水前缀；正式规则<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>采购订单服务</td><td>闪回有品账户支付成功后，按出库单一对一生成采购订单</td><td>采购订单必须关联登录手机号、出库单、商品、金额、收货信息、交易流水和支付时间</td></tr><tr><td>售后工单服务</td><td>校验已出库订单、售后字段和快递单号，生成待检测审核工单</td><td>输出工单号、状态、商品与订单关联、快递单号与提交时间</td></tr><tr><td>操作日志服务</td><td>记录操作时间、操作人、新状态、旧状态、备注与原因</td><td>提交售后时追加初始日志；快递单号必须进入备注；正式审计字段<span class="fact-tag fact-pending">【待确认】</span></td></tr></tbody></table></div>
+<h3 id="sub-06-2">6.2 状态分离</h3>
+<ul><li><strong>库存锁定状态</strong>与销售出库单状态逻辑关联，但应分别表达：出库单为待付款时库存受限；付款后仍保持锁定；撤销后释放锁定。</li><li><strong>付款状态</strong>应独立于销售出库单展示：校验失败不改变订单状态；只有支付成功后订单才进入已出库。</li><li><strong>采购订单状态</strong>独立于销售出库单：只有闪回有品账户支付成功才触发采购订单生成，且每张出库单最多对应 1 张采购订单。</li><li><strong>售后工单状态</strong>独立于销售订单状态：销售订单已出库后仍可保留售后工单，工单流转不应反向改写订单价格。</li><li><strong>操作日志</strong>作为独立追加记录，不随列表筛选或页面切换丢失；正式系统不得允许普通操作人直接修改历史日志。</li></ul>
+<h3 id="sub-06-3">6.3 正式后端必须保证的边界</h3>
+<ol><li>库存校验、订单状态校验、账户校验与扣款必须在服务端重新执行，不能信任前端参数。</li><li>批量付款与采购订单生成必须避免重复扣款、重复建单和部分成功导致的数据不一致。</li><li>支付超时、网络失败与重试必须返回可识别结果；不得在结果未知时直接展示支付成功。</li><li>所有交易、撤销、售后提交和状态变更都应具备操作人、时间、对象和结果留痕。</li><li>具体接口、幂等键、事务边界、异步同步时效与失败补偿机制<span class="fact-tag fact-pending">【待确认】</span>（关联 Q-07、Q-18）。</li></ol>
+</section>
+<section class="chapter-card" id="chapter-07"><div class="chapter-heading"><span class="chapter-index">07</span><h2>留证、审核与判定</h2></div>
+<h3 id="sub-07-1">7.1 判定目标</h3>
+<p>本章覆盖两类关键判定：</p>
+<ol><li><strong>支付前判定</strong>：确认出库单状态正常、账户可用且金额充足，避免失败支付污染订单、余额与采购订单。</li><li><strong>售后提交判定</strong>：确认售后对象为已出库订单，并校验快递单号等必填信息，保证工单与操作日志可追溯。</li></ol>
+<h3 id="sub-07-2">7.2 自动校验顺序</h3>
+<p><strong>付款前校验</strong>：</p>
+<ol><li>检查关联出库单是否仍全部为「待付款」。</li><li>检查收货单位、客户、电话、省市区、详细地址、收款方式和销售人员是否完整有效。</li><li>当收款方式为「闪回有品账户」时，查询当前登录手机号对应账户是否已绑定。</li><li>校验账户是否具备支付能力。</li><li>校验账户可用余额是否不低于应付金额。</li><li>全部通过后执行支付；任何一步失败均阻止提交并展示具体错误。</li></ol>
+<p><strong>售后提交校验</strong>：</p>
+<ol><li>检查销售订单状态为「已出库」。</li><li>检查售后类型已选择。</li><li>检查售后原因已选择。</li><li>检查问题描述非空。</li><li>检查快递单号非空。</li><li>检查快递单号满足原型格式：<code>^[A-Za-z0-9-]{6,30}$</code>。</li><li>全部通过后生成售后工单与初始操作日志。</li></ol>
+<h3 id="sub-07-3">7.3 判定表</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>判定</th><th>触发条件</th><th>系统动作</th></tr></thead><tbody><tr><td>账户可支付</td><td>已绑定、具备支付能力、余额 ≥ 应付金额</td><td>进入支付处理；支付成功后扣减余额、写流水，并按出库单生成采购订单</td></tr><tr><td>账户未绑定</td><td>登录手机号无对应闪回有品账户</td><td>阻止支付，提示未绑定，不修改订单、余额、流水和采购订单</td></tr><tr><td>不具备支付能力</td><td>账户支付能力字段为不支持</td><td>阻止支付，提示不支持付款出库，不修改订单与资金数据</td></tr><tr><td>余额不足</td><td>可用余额 &lt; 应付金额</td><td>阻止支付，展示余额与应付金额，订单保持待付款、库存保持锁定</td></tr><tr><td>订单状态已变化</td><td>付款前订单不再全部为待付款</td><td>阻止本次提交，提示重新打开付款弹窗</td></tr><tr><td>售后校验通过</td><td>已出库订单 + 售后必填项 + 快递单号格式合法</td><td>生成待检测审核工单，追加初始日志，将快递单号写入备注</td></tr><tr><td>售后校验失败</td><td>非已出库订单、缺少必填项或快递单号格式错误</td><td>阻止提交，保留弹窗输入并在字段附近显示错误</td></tr></tbody></table></div>
+<h3 id="sub-07-4">7.4 留证与防绕过边界</h3>
+<ul><li><span class="fact-tag fact-confirmed">【已确认事实】</span>原型仅保存内存中的演示对象；售后凭证上传不保存文件，不提供下载或哈希信息。</li><li><span class="fact-tag fact-pending">【待确认】</span>正式接入时须由服务端重新校验快递单号、工单状态与归属关系，并由系统生成提交时间、操作人和日志，不能信任前端回传值。</li><li><span class="fact-tag fact-pending">【待确认】</span>售后凭证的文件类型、大小、数量、压缩、水印、哈希与存储期限需另行确认（关联 Q-10）。</li><li><span class="fact-tag fact-pending">【待确认】</span>同一出库单是否允许重复发起售后、同一快递单号是否允许复用，当前原型均未限制（关联 Q-09）。</li><li><span class="fact-tag fact-pending">【待确认】</span>仅靠前端格式校验不能保证快递单号真实有效；是否接入承运商查询或人工核验须由业务确认（关联 Q-08）。</li></ul>
+</section>
+<section class="chapter-card" id="chapter-08"><div class="chapter-heading"><span class="chapter-index">08</span><h2>后台管理与统一纳管</h2></div>
+<h3 id="sub-08-1">8.1 菜单与页面</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>菜单路径</th><th>页面职责</th><th>本次状态</th></tr></thead><tbody><tr><td>库存管理 → 一口价</td><td>一口价筛选、勾选、批量下单与库存导出</td><td>已实现评审交互</td></tr><tr><td>销售管理 → 销售报表</td><td>查看批量生成结果、筛选、新建、付款、撤销、详情、售后与导出</td><td>已实现评审交互</td></tr><tr><td>销售管理 → 售后工单</td><td>统一查看由销售订单提交产生的售后工单、快递单号、工单详情与操作日志</td><td>已实现评审交互，替代原「售后列表」占位</td></tr><tr><td>销售管理 → 销售明细</td><td>销售明细菜单入口</td><td>占位，不在本期范围</td></tr><tr><td>库存管理 → 门店库存</td><td>门店库存菜单入口</td><td>占位，不在本期范围</td></tr><tr><td>报表管理 → 库存报表</td><td>库存报表菜单入口</td><td>占位，不在本期范围</td></tr></tbody></table></div>
+<h3 id="sub-08-2">8.2 售后工单列表与统一纳管规则</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>区域</th><th>规则</th></tr></thead><tbody><tr><td>列表范围</td><td>展示演示初始工单与本次提交的新工单；新工单置顶并标记「本次」</td></tr><tr><td>列表字段</td><td>工单号、条码、机型、关联出库单、状态、来源、售后类型、快递单号、提交时间、操作</td></tr><tr><td>状态展示</td><td>待检测审核使用待处理样式；检测完成 / 已完成使用完成样式</td></tr><tr><td>操作：日志</td><td>打开该工单操作日志，按提交顺序展示记录</td></tr><tr><td>操作：工单</td><td>打开只读工单详情，展示商品、订单、售后信息与快递单号</td></tr><tr><td>空状态</td><td>无工单时提示在销售报表选择已出库订单发起售后</td></tr></tbody></table></div>
+<h3 id="sub-08-3">8.3 后台操作与状态一致性</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>后台操作</th><th>业务状态变化</th><th>留痕要求</th></tr></thead><tbody><tr><td>批量下单「去付款」</td><td>生成待付款出库单；锁定库存；进入付款弹窗</td><td>记录批次、关联库存、创建时间与收货单位</td></tr><tr><td>销售订单付款成功</td><td>订单变为已出库；生成交易流水；闪回有品账户支付时生成采购订单</td><td>记录支付账户、金额、流水、出库人、支付时间与采购订单号</td></tr><tr><td>撤销待付款订单</td><td>订单变为撤销；数量与价格归零；库存解锁</td><td>保留原订单标识与撤销备注，正式撤销原因与操作人审计<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>提交售后</td><td>生成待检测审核工单并置顶</td><td>记录关联出库单、商品、售后字段、快递单号、提交时间与初始日志</td></tr><tr><td>导出列表</td><td>生成当前筛选结果 CSV</td><td>手机号脱敏；正式导出权限和导出审计<span class="fact-tag fact-pending">【待确认】</span></td></tr></tbody></table></div>
+</section>
+<section class="chapter-card" id="chapter-09"><div class="chapter-heading"><span class="chapter-index">09</span><h2>范围、权限与配置</h2></div>
+<h3 id="sub-09-1">9.1 原型权限边界</h3>
+<ul><li><span class="fact-tag fact-confirmed">【已确认事实】</span>当前原型不模拟后台账号登录、角色权限或审批流程，页面中可见的操作均可直接演示。</li><li><span class="fact-tag fact-confirmed">【已确认事实】</span>顶栏登录手机号仅用于切换闪回有品账户能力和 App 采购订单视角，不代表真实后台身份。</li><li><span class="fact-tag fact-confirmed">【已确认事实】</span>正式系统不得仅依赖前端隐藏按钮来实现权限控制；权限校验须由服务端执行。</li></ul>
+<h3 id="sub-09-2">9.2 配置项</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>配置组</th><th>原型当前取值 / 行为</th><th>正式配置要求</th></tr></thead><tbody><tr><td>收货单位</td><td>有品-龙华大浪纷享城店、深圳TOB销售仓；取值沿用原出库单位，并映射合成地址</td><td>主数据来源、地址字段、是否允许调整及变更是否回溯存量订单<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>收款方式</td><td>微信、支付宝、闪回有品账户</td><td>是否统一保留、各渠道启用范围及支付产品配置<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>闪回有品账户资格</td><td>3 个合成账户模拟可支付、余额不足、不具备支付能力</td><td>绑定关系、支付能力字段、余额口径、查询时效与失败码由账户服务定义<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>采购订单同步</td><td>闪回有品账户支付成功后同步生成并立即可在 App 预览查看</td><td>正式同步方式、时效、失败补偿、重复商品与对账口径<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>快递单号规则</td><td>必填；6–30 位字母、数字或短横线</td><td>是否按承运商细分规则、是否允许空格、是否校验真实单号<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>售后工单状态</td><td>新增工单进入「待检测审核」；示例数据含「检测完成」</td><td>完整状态机、状态名称、可逆性、负责角色与检测完成后的处理动作<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>售后凭证</td><td>上传占位，不保存文件</td><td>文件类型、大小、数量、存储期限、预览权限与审计<span class="fact-tag fact-pending">【待确认】</span></td></tr><tr><td>数据保留与导出</td><td>原型刷新恢复初始数据；手机号脱敏导出</td><td>正式数据保留期限、导出权限、脱敏规则与导出留痕<span class="fact-tag fact-pending">【待确认】</span></td></tr></tbody></table></div>
+<h3 id="sub-09-3">9.3 生效与存量处理</h3>
+<ul><li>正式配置一经确认，应明确实时生效还是按批次生效；本原型不提供配置管理页面。</li><li>配置变更是否影响已生成出库单、采购订单、售后工单和历史日志，当前均<span class="fact-tag fact-pending">【待确认】</span>，不得默认回溯修改已成交或已提交记录。</li><li>权限与配置由服务端统一判定；关闭某能力时，已生成记录仍应可查询并保留审计。</li></ul>
+</section>
+<section class="chapter-card" id="chapter-10"><div class="chapter-heading"><span class="chapter-index">10</span><h2>异常与过程管控</h2></div>
+<h3 id="sub-10-1">10.1 异常处理</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>场景</th><th>识别条件</th><th>系统动作</th><th>恢复路径</th></tr></thead><tbody><tr><td>未选择商品</td><td>已选数量为 0</td><td>批量下单按钮禁用；直接调用时提示先选择</td><td>勾选可下单商品后重试</td></tr><tr><td>商品被锁定</td><td>行库存锁定为「是」</td><td>禁用复选框与操作列</td><td>选择其他可下单商品</td></tr><tr><td>选择后被占用</td><td>去付款时商品已锁定</td><td>移除该商品并提示重新选择</td><td>返回列表重新勾选</td></tr><tr><td>未选择收货单位</td><td>收货单位为空</td><td>阻止「去付款」，提示必填</td><td>选择收货单位后重试</td></tr><tr><td>订单信息不完整</td><td>客户、电话、省市区、地址、收款方式或销售人缺失 / 格式错误</td><td>阻止创建或付款，在字段旁提示</td><td>补全后重试</td></tr><tr><td>账户未绑定</td><td>登录手机号无对应账户</td><td>阻止支付并明确提示</td><td>切换已绑定账户或完成绑定后重试</td></tr><tr><td>账户无支付能力</td><td>支付能力为不支持</td><td>阻止支付并明确提示</td><td>切换可支付账户或选择其他收款方式</td></tr><tr><td>账户余额不足</td><td>可用余额低于应付金额</td><td>阻止支付，展示余额与应付金额</td><td>充值或切换账户、收款方式后重试</td></tr><tr><td>订单状态已变化</td><td>付款前订单不再全部待付款</td><td>阻止本次付款，提示重新打开</td><td>返回销售报表刷新后处理</td></tr><tr><td>撤销确认取消</td><td>在撤销确认框点击「返回修改」</td><td>不撤销订单，恢复弹窗按钮</td><td>继续编辑或付款</td></tr><tr><td>已出库订单乱序访问售后</td><td>直接调用非已出库订单售后</td><td>提示仅已出库订单可发起售后</td><td>选择已出库订单</td></tr><tr><td>售后必填缺失</td><td>售后类型、原因、描述或快递单号为空</td><td>阻止提交并高亮首个错误项</td><td>补齐后重试</td></tr><tr><td>快递单号格式错误</td><td>不符合 6–30 位字母、数字或短横线</td><td>阻止提交并显示格式错误</td><td>修改后重试</td></tr><tr><td>售后凭证上传</td><td>点击上传占位</td><td>展示演示提示，不保存真实文件</td><td>正式接入前不作为有效凭证</td></tr><tr><td>无查询结果</td><td>筛选后无匹配记录</td><td>展示空状态和调整条件提示</td><td>重置或修改筛选条件</td></tr><tr><td>服务调用失败</td><td>正式接口超时、异常或返回未知</td><td>不得展示成功；返回失败原因并支持重试</td><td>修复后按幂等要求重试<span class="fact-tag fact-pending">【待确认】</span></td></tr></tbody></table></div>
+<h3 id="sub-10-2">10.2 过程管控</h3>
+<ul><li>付款前再次确认订单状态，避免使用已付款、已撤销或状态变更的订单继续提交。</li><li>账户校验集中在付款前执行，批量付款与手工新建直接付款共用同一规则。</li><li>售后提交成功才生成工单与操作日志；校验失败不得产生半成品工单。</li><li>撤销不可恢复，必须经过二次确认；已出库订单不提供撤销入口。</li><li>原型刷新恢复初始数据；正式系统应持久化订单、库存、支付、采购和售后数据，不得依赖浏览器状态。</li></ul>
+<h3 id="sub-10-3">10.3 待确认参数</h3>
+<ul><li>待付款订单的库存锁定是否设置超时自动释放，以及超时时长。</li><li>批量付款中部分订单成功、部分失败的允许策略与回滚边界。</li><li>快递单号是否存在按承运商区分的额外规则与黑名单校验。</li><li>售后凭证文件限制与单工单保存期限。</li><li>支付接口超时后的查询、补单和人工对账方式。</li></ul>
+</section>
+<section class="chapter-card" id="chapter-11"><div class="chapter-heading"><span class="chapter-index">11</span><h2>权限、审计与责任</h2></div>
+<h3 id="sub-11-1">11.1 权限原则</h3>
+<ul><li><span class="fact-tag fact-pending">【待确认】</span>正式角色权限矩阵需明确销售、出库、售后、检测审核、财务和管理员的最小可见、可操作范围。</li><li>付款、撤销、售后提交、导出和审计查询应分别授权，不能因可查看列表而默认可执行高风险动作。</li><li>权限判断必须由服务端执行；前端仅根据服务端返回的权限结果展示或隐藏入口。</li><li>涉及闪回有品账户的查询、扣款和采购订单展示，应限制为当前登录身份有权访问的数据。</li></ul>
+<h3 id="sub-11-2">11.2 身份与账户校验</h3>
+<ul><li><span class="fact-tag fact-confirmed">【已确认事实】</span>原型通过登录手机号切换器模拟当前闪回有品账户。</li><li><span class="fact-tag fact-pending">【待确认】</span>正式系统应校验登录会话与手机号、闪回有品账户绑定关系；不能仅信任客户端传入手机号。</li><li>支付提交、撤销、售后提交和导出均应绑定当前操作人；高权限操作是否要求二次认证<span class="fact-tag fact-pending">【待确认】</span>。</li></ul>
+<h3 id="sub-11-3">11.3 审计留痕</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>审计对象</th><th>至少记录内容</th><th>规则</th></tr></thead><tbody><tr><td>闪回有品账户支付</td><td>操作人、登录手机号、出库单号、金额、账户状态、结果、失败原因、交易流水、时间</td><td>成功与失败均应留痕；失败不得写入成功流水</td></tr><tr><td>采购订单生成</td><td>采购订单号、关联出库单、账户手机号、商品、金额、收货信息、交易流水、生成时间</td><td>每张出库单最多对应 1 张采购订单；重复请求不得重复生成</td></tr><tr><td>待付款订单撤销</td><td>操作人、出库单号、撤销时间、库存解锁结果</td><td>撤销不可恢复；需保留原订单标识</td></tr><tr><td>售后提交</td><td>操作人、关联出库单、条码、IMEI、售后类型、原因、问题描述、快递单号、提交时间</td><td>与工单、初始日志一致</td></tr><tr><td>售后状态与日志</td><td>操作时间、操作人、新状态、旧状态、备注、原因</td><td>追加写入，不建议允许普通用户删除或改写</td></tr><tr><td>列表导出</td><td>导出人、时间、页面、筛选条件、结果条数</td><td>正式审计规则<span class="fact-tag fact-pending">【待确认】</span></td></tr></tbody></table></div>
+<h3 id="sub-11-4">11.4 数据脱敏与责任边界</h3>
+<ul><li><span class="fact-tag fact-confirmed">【已确认事实】</span>原型中全部商品、客户、电话、IMEI、地址、账户、流水、采购订单和售后工单均为合成脱敏数据。</li><li>原型销售报表与导出对手机号做脱敏展示；其他敏感字段的正式脱敏范围<span class="fact-tag fact-pending">【待确认】</span>。</li><li>正式环境不得将真实支付凭证、账户密码、访问令牌或完整敏感数据写入前端日志、导出文件和演示页面。</li><li>运营人员应对录入的收货单位、客户、快递单号等信息真实性负责；支付与库存一致性由系统控制及对应的资金、库存责任角色负责。责任分工<span class="fact-tag fact-pending">【待确认】</span>。</li></ul>
+</section>
+<section class="chapter-card" id="chapter-12"><div class="chapter-heading"><span class="chapter-index">12</span><h2>验收标准、待确认项与版本记录</h2></div>
+<h3 id="sub-12-1">12.1 验收标准</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>编号</th><th>场景</th><th>预期结果</th></tr></thead><tbody><tr><td class="is-id-cell">AC-01</td><td>打开「库存管理 → 一口价」</td><td>主筛选区展示条码、品牌、单位；展开后展示机型、2C检测等级、检测级别、库存锁定；页面不存在存储容量筛选</td></tr><tr><td class="is-id-cell">AC-02</td><td>输入条码或机型片段、切换品牌 / 单位 / 检测等级后查询</td><td>列表只展示同时命中筛选条件的商品；点击「重置」后全部筛选恢复初始值</td></tr><tr><td class="is-id-cell">AC-03</td><td>查看库存锁定商品</td><td>复选框禁用，操作列不可下单；表头全选只选择当前筛选结果中的未锁定商品</td></tr><tr><td class="is-id-cell">AC-04</td><td>未选择商品或选择多件商品</td><td>未选择时「批量下单」禁用；选择后按钮显示件数，选择条展示已选件数与合计一口价，「清空选择」归零</td></tr><tr><td class="is-id-cell">AC-05</td><td>点击「批量下单」</td><td>弹窗展示每件商品条码、品牌 / 机型、IMEI、单位、一口价，以及订单数量、合计一口价和「取消」「去付款」按钮</td></tr><tr><td class="is-id-cell">AC-06</td><td>批量确认弹窗不选择收货单位直接点击「去付款」</td><td>阻止提交并提示「请选择收货单位」；选择任一收货单位后展示对应具体地址</td></tr><tr><td class="is-id-cell">AC-07</td><td>在批量确认弹窗点击「取消」</td><td>弹窗关闭，不生成销售出库单，库存锁定状态不变</td></tr><tr><td class="is-id-cell">AC-08</td><td>选择 3 件商品并确认收货单位后点击「去付款」</td><td>生成 3 张待付款销售出库单，每张数量为 1，总价逐单对应商品一口价，收货单位与地址一致，3 件库存均变为锁定</td></tr><tr><td class="is-id-cell">AC-09</td><td>查看销售报表列表与导出</td><td>列表展示收货单位名称及具体地址；导出 CSV 包含收货地址列，手机号脱敏</td></tr><tr><td class="is-id-cell">AC-10</td><td>在销售报表按出库单号、收货单位、状态或收款方式筛选</td><td>列表只展示命中订单；待付款行可「去付款」/「查看」，已出库行可「查看」/「售后」，撤销行仅可「查看」</td></tr><tr><td class="is-id-cell">AC-11</td><td>打开新建或付款弹窗</td><td>出库单号、收货单位、具体地址、总价、客户、电话、省市区、详细地址、收款方式、销售人员与备注字段完整；收款方式包含微信、支付宝、闪回有品账户</td></tr><tr><td class="is-id-cell">AC-12</td><td>在付款弹窗切换收货单位</td><td>具体地址、省、市、区与详细地址同步更新为所选收货单位对应地址</td></tr><tr><td class="is-id-cell">AC-13</td><td>手工新建一张待付款订单</td><td>销售报表新增 1 张待付款出库单，关联商品库存锁定；数量为 1，金额等于商品一口价</td></tr><tr><td class="is-id-cell">AC-14</td><td>在待付款订单付款弹窗选择微信或支付宝并付款</td><td>订单状态变为「已出库」，生成交易流水和出库人，库存保持锁定；不生成闪回有品采购订单</td></tr><tr><td class="is-id-cell">AC-15</td><td>切换登录手机号 <code>13800001003</code> 并选择闪回有品账户付款</td><td>提示账户不具备支付能力；订单保持待付款、库存保持锁定，余额、交易流水和采购订单均不变化</td></tr><tr><td class="is-id-cell">AC-16</td><td>切换登录手机号 <code>13800001002</code>，对超过 ¥500 的订单选择闪回有品账户付款</td><td>提示余额不足并展示当前可用余额与应付金额；订单保持待付款、库存保持锁定，不产生交易流水与采购订单</td></tr><tr><td class="is-id-cell">AC-17</td><td>切换登录手机号 <code>13800001001</code>，对订单选择闪回有品账户付款</td><td>校验通过，模拟余额按应付金额扣减；生成 <code>SF</code> 前缀交易流水；订单变为「已出库」；每张出库单生成 1 张 <code>CG</code> 前缀采购订单</td></tr><tr><td class="is-id-cell">AC-18</td><td>支付成功后点击「查看采购订单」或顶栏「闪回有品 App」</td><td>App 预览展示当前登录手机号、支付能力、可用余额与对应采购订单；订单包含采购订单号、关联出库单、商品、IMEI、金额、流水、收货单位与地址</td></tr><tr><td class="is-id-cell">AC-19</td><td>切换登录手机号后查看 App</td><td>只展示当前手机号对应采购订单；无订单手机号展示空状态，订单数量角标同步变化</td></tr><tr><td class="is-id-cell">AC-20</td><td>在待付款订单弹窗点击「撤销订单」并确认</td><td>订单状态变为「撤销」，数量和价格显示为 0，对应一口价库存恢复可下单；已出库订单不提供撤销入口</td></tr><tr><td class="is-id-cell">AC-21</td><td>查看待付款和撤销订单</td><td>不展示「售后」入口；查看已出库订单时，行内与订单详情商品行均展示「售后」入口</td></tr><tr><td class="is-id-cell">AC-22</td><td>打开已出库订单售后弹窗</td><td>展示只读条码、商品摘要、售后类型、售后原因、问题描述、快递单号、重置 / 提交按钮与售后凭证占位</td></tr><tr><td class="is-id-cell">AC-23</td><td>售后弹窗存在必填项为空，或快递单号为空</td><td>阻止提交；字段旁显示明确错误并聚焦首个错误项；不生成工单与日志</td></tr><tr><td class="is-id-cell">AC-24</td><td>输入 5 位单号、含非法字符或 31 位单号提交售后</td><td>阻止提交并提示快递单号须为 6–30 位字母、数字或短横线；输入合法单号可继续提交</td></tr><tr><td class="is-id-cell">AC-25</td><td>填写售后信息后点击「重置」</td><td>售后类型、原因、问题描述、快递单号和错误提示清空，只读条码保持不变</td></tr><tr><td class="is-id-cell">AC-26</td><td>完成合法售后并提交</td><td>自动进入「售后工单」；新工单置顶高亮，状态为「待检测审核」，条码、关联出库单、售后类型和快递单号与输入一致</td></tr><tr><td class="is-id-cell">AC-27</td><td>在售后工单列表点击「工单」</td><td>详情弹窗展示工单号、状态、条码、品牌 / 机型、IMEI、关联出库单、售后方式、售后类型、快递单号、来源、售后原因和问题描述</td></tr><tr><td class="is-id-cell">AC-28</td><td>在售后工单列表点击「日志」或成功提示「查看日志」</td><td>打开六列日志表格，包含操作时间、操作人、新状态、旧状态、备注、原因；备注包含「您的售后申请已提交检测审核，快递单号：{单号}，24h内出结果」</td></tr><tr><td class="is-id-cell">AC-29</td><td>导出售后工单</td><td>CSV 包含当前工单的快递单号、售后类型、售后原因、问题描述、关联出库单与提交时间</td></tr><tr><td class="is-id-cell">AC-30</td><td>在 1440×960、1280×900、390×844、320×740 视口浏览全部页面与弹窗</td><td>页面无横向溢出，可见按钮具备可访问名称，交互后无控制台错误；刷新后恢复合成演示数据</td></tr><tr><td class="is-id-cell">AC-31</td><td>正式接入后伪造客户端参数绕过前端校验提交付款或售后</td><td>服务端独立校验订单、库存、账户和快递单号；校验失败不改变订单、余额、采购订单或工单状态</td></tr><tr><td class="is-id-cell">AC-32</td><td>正式接入后重复点击支付或在超时后重试同一出库单</td><td>不重复扣款、不生成重复交易流水、不重复生成采购订单；返回同一次处理结果或明确失败原因</td></tr><tr><td class="is-id-cell">AC-33</td><td>无权限账号访问付款、撤销、售后提交或导出</td><td>服务端拒绝请求并返回无权限，不因前端入口隐藏而放行</td></tr><tr><td class="is-id-cell">AC-34</td><td>正式接入后核查支付、撤销与售后提交审计</td><td>每次成功与失败均可追溯到操作人、时间、业务对象和结果；售后日志不可被普通用户静默改写</td></tr></tbody></table></div>
+<h3 id="sub-12-2">12.2 待评审确认项</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>编号</th><th>事项</th><th>待确认内容</th><th>建议责任方</th></tr></thead><tbody><tr><td class="is-id-cell">Q-01</td><td>出库单拆分口径</td><td>是否正式采用“每选中 1 件一口价商品生成 1 张销售出库单”，以及数量列口径</td><td>销售产品、出库研发</td></tr><tr><td class="is-id-cell">Q-02</td><td>库存锁定机制</td><td>锁定时点、锁定时长、自动释放、并发冲突和付款后的长期占用规则</td><td>库存产品、研发</td></tr><tr><td class="is-id-cell">Q-03</td><td>撤销口径</td><td>仅待付款可撤销、撤销后价格和数量归零、是否记录撤销原因</td><td>销售产品、财务</td></tr><tr><td class="is-id-cell">Q-04</td><td>收货单位与地址</td><td>收货单位主数据来源、原出库单位取值映射、地址是否允许人工修改、变更是否回溯</td><td>销售产品、主数据负责人</td></tr><tr><td class="is-id-cell">Q-05</td><td>闪回有品账户能力</td><td>绑定关系、支付能力字段、余额口径、实时查询、未绑定账号测试样本与失败码</td><td>账户产品、支付研发</td></tr><tr><td class="is-id-cell">Q-06</td><td>采购订单同步</td><td>何时同步、是否异步、失败重试、是否一对一、对账与撤销处理</td><td>采购产品、App 研发</td></tr><tr><td class="is-id-cell">Q-07</td><td>支付幂等与批量一致性</td><td>批量付款是否整批原子提交、部分失败策略、幂等键、超时查询和补单</td><td>支付研发、产品</td></tr><tr><td class="is-id-cell">Q-08</td><td>快递单号规则</td><td>是否统一 6–30 位字母数字短横线，是否按承运商扩展、是否校验真实单号与防重复</td><td>售后产品、运营</td></tr><tr><td class="is-id-cell">Q-09</td><td>重复售后</td><td>同一出库单、同一商品或同一快递单号是否允许重复发起售后</td><td>售后产品、客服</td></tr><tr><td class="is-id-cell">Q-10</td><td>售后凭证</td><td>支持文件类型、大小、数量、压缩、水印、存储期限与访问权限</td><td>售后产品、研发、法务</td></tr><tr><td class="is-id-cell">Q-11</td><td>售后状态机</td><td>待检测审核之后的完整状态、退回 / 换货 / 退款分支、终态与操作角色</td><td>售后产品、检测负责人</td></tr><tr><td class="is-id-cell">Q-12</td><td>快递单号修改</td><td>提交后是否允许修改、谁可修改、如何记录修改前后值与操作日志</td><td>售后产品、研发</td></tr><tr><td class="is-id-cell">Q-13</td><td>工单来源与统一纳管</td><td>是否只接销售售后，还是同时接入其他渠道；来源字段如何定义</td><td>售后产品、运营</td></tr><tr><td class="is-id-cell">Q-14</td><td>权限矩阵</td><td>销售、出库、售后、检测、财务、管理员各动作权限及审批点</td><td>业务负责人、权限产品</td></tr><tr><td class="is-id-cell">Q-15</td><td>日志审计</td><td>日志字段、保留期限、不可变要求、人工更正或补充记录机制</td><td>审计负责人、研发</td></tr><tr><td class="is-id-cell">Q-16</td><td>导出与脱敏</td><td>各导出字段的脱敏规则、导出权限与导出本身是否记录审计</td><td>安全、运营、产品</td></tr><tr><td class="is-id-cell">Q-17</td><td>数据保留</td><td>订单、流水、采购订单、售后工单和凭证的保存期限与归档策略</td><td>法务、数据负责人</td></tr><tr><td class="is-id-cell">Q-18</td><td>接口与异常补偿</td><td>正式接口清单、同步 / 异步边界、超时重试、告警、人工对账和回滚</td><td>架构、研发、业务</td></tr></tbody></table></div>
+<h3 id="sub-12-3">12.3 版本记录</h3>
+<div class="table-wrap" role="region" aria-label="文档表格" tabindex="0"><table><thead><tr><th>版本</th><th>日期</th><th>说明</th></tr></thead><tbody><tr><td>v1.0</td><td>2026-12-28</td><td>初始评审稿：覆盖一口价筛选与批量下单、收货单位及地址、销售出库、闪回有品账户支付校验、App 采购订单、已出库订单售后、快递单号录入、售后工单与操作日志</td></tr><tr><td>v1.1</td><td>2026-12-28</td><td>补充独立产品文档评审页、功能交互页顶栏文档入口与 Markdown 源稿访问；优化验收编号列展示</td></tr></tbody></table></div>
+<hr />
+<blockquote><p>材料边界：本文仅用于产品方案评审，使用合成脱敏数据，不连接生产系统。文中原型行为不代表已确认的正式业务规则；未确认项须在研发接入前完成评审。</p></blockquote>
+</section>
+        </article>
+        <footer class="doc-footer">
+          仅用于产品方案评审 · 使用合成脱敏数据 · 不连接生产系统
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

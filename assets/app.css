@@ -222,6 +222,27 @@ body.admin-body.modal-open {
   font-size: 12px;
 }
 
+.admin-header .header-doc-btn {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  color: #344054;
+  background: #fff;
+  border: 1px solid #d8dce3;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.admin-header .header-doc-btn:hover {
+  color: var(--brand-blue);
+  background: #f8fbff;
+  border-color: var(--brand-blue-border);
+  text-decoration: none;
+}
+
 .admin-header .header-export-btn:hover {
   color: var(--brand-blue);
   background: #f8fbff;
