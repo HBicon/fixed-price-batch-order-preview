@@ -5,35 +5,30 @@
     all: {
       label: '全部内容',
       path: '01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10 → 11 → 12',
-      order: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'],
       recommended: new Set(),
       open: new Set(),
     },
     business: {
       label: '业务管理',
       path: '01 → 02 → 04 → 05 → 10 → 12',
-      order: ['01', '02', '04', '05', '10', '12', '03', '06', '07', '08', '09', '11'],
       recommended: new Set(['01', '02', '04', '05', '10', '12']),
       open: new Set(),
     },
     ops: {
       label: '产品运营',
       path: '03 → 04 → 05 → 08 → 09 → 10 → 06',
-      order: ['03', '04', '05', '08', '09', '10', '06', '01', '02', '07', '11', '12'],
       recommended: new Set(['03', '04', '05', '08', '09', '10', '06']),
       open: new Set(),
     },
     test: {
       label: '测试验收',
       path: '12 → 05 → 04 → 10 → 06',
-      order: ['12', '05', '04', '10', '06', '01', '02', '03', '07', '08', '09', '11'],
       recommended: new Set(['12', '05', '04', '10', '06']),
       open: new Set(['test']),
     },
     tech: {
       label: '技术架构',
       path: '06 → 09 → 10 → 11 → 05 → 12',
-      order: ['06', '09', '10', '11', '05', '12', '01', '02', '03', '04', '07', '08'],
       recommended: new Set(['06', '09', '10', '11', '05', '12']),
       open: new Set(),
     },
@@ -172,26 +167,13 @@
     };
   }
 
-  function reorderToc(view) {
-    const list = document.querySelector('.doc-toc-list');
-    if (!list) return;
-    const items = Array.from(list.querySelectorAll('.doc-toc-item'));
-    const byNumber = new Map(
-      items.map((item) => [item.getAttribute('data-doc-number') || '', item])
-    );
+  function syncTocRecommendations(view) {
     const config = VIEW_CONFIG[view];
-    const order = config ? config.order : [];
-    const remaining = items
-      .map((item) => item.getAttribute('data-doc-number') || '')
-      .filter((number) => !order.includes(number));
-
-    [...order, ...remaining].forEach((number) => {
-      const item = byNumber.get(number);
-      if (!item) return;
+    document.querySelectorAll('.doc-toc-item').forEach((item) => {
+      const number = item.getAttribute('data-doc-number') || '';
       const recommended = Boolean(config && config.recommended.has(number));
       item.classList.toggle('is-recommended', recommended);
       item.classList.toggle('is-secondary', Boolean(config) && !recommended);
-      list.appendChild(item);
     });
   }
 
@@ -219,7 +201,7 @@
     const path = document.getElementById('doc-view-path');
     if (path) path.textContent = `推荐路径：${resolved.path}`;
 
-    reorderToc(config);
+    syncTocRecommendations(config);
 
     document.querySelectorAll('.doc-section').forEach((section) => {
       const number =
