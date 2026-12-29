@@ -177,15 +177,6 @@
     });
   }
 
-  function syncDetailToggle() {
-    const details = Array.from(document.querySelectorAll('details.doc-detail'));
-    const toggle = document.getElementById('doc-detail-toggle');
-    if (!details.length || !toggle) return;
-    const allOpen = details.every((item) => item.open);
-    toggle.textContent = allOpen ? '收起测试详情' : '展开测试详情';
-    toggle.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
-  }
-
   function applyView(view, options = {}) {
     const config = VIEW_CONFIG[view] ? view : 'all';
     const resolved = VIEW_CONFIG[config];
@@ -217,7 +208,6 @@
       const audience = detail.getAttribute('data-audience') || '';
       detail.open = resolved.open.has(audience);
     });
-    syncDetailToggle();
 
     if (options.sync !== false) syncUrl();
   }
@@ -304,22 +294,9 @@
 
   function initDocDetails() {
     const details = Array.from(document.querySelectorAll('details.doc-detail'));
-    const toggle = document.getElementById('doc-detail-toggle');
-    if (!details.length || !toggle) return;
+    if (!details.length) return;
 
     let printOpenState = null;
-
-    toggle.addEventListener('click', () => {
-      const shouldOpen = !details.every((item) => item.open);
-      details.forEach((item) => {
-        item.open = shouldOpen;
-      });
-      syncDetailToggle();
-    });
-
-    details.forEach((item) => {
-      item.addEventListener('toggle', syncDetailToggle);
-    });
 
     window.addEventListener('beforeprint', () => {
       if (printOpenState) return;
@@ -327,7 +304,6 @@
       details.forEach((item) => {
         item.open = true;
       });
-      syncDetailToggle();
     });
 
     window.addEventListener('afterprint', () => {
@@ -336,10 +312,7 @@
         item.open = Boolean(printOpenState[index]);
       });
       printOpenState = null;
-      syncDetailToggle();
     });
-
-    syncDetailToggle();
   }
 
   function initTocHighlight() {
@@ -712,7 +685,6 @@
       const parent = details.parentElement;
       details = parent ? parent.closest('details') : null;
     }
-    syncDetailToggle();
   }
 
   function jumpToTraceId(id, occurrenceIndex) {
